@@ -41,7 +41,7 @@ export default function Carte() {
       <div className="carte__inner">
         <header className="carte__head" data-reveal>
           <p className="eyebrow">Cuisine maison</p>
-          <h2 id="carte-titre" className="titre">La carte <em>du bistrot.</em></h2>
+          <h2 id="carte-titre" className="titre">La carte <em>du bistrot</em></h2>
           <p className="lede carte__lede">
             Des produits frais, une cuisine généreuse qui change avec l’humeur du chef.
             Comptez 20 à 30 € par personne.

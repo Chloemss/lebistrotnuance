@@ -76,7 +76,7 @@ export default function Galerie() {
           ))}
         </div>
         <div className="gal__intro">
-          <h2 id="gal-titre" className="titre titre--xl">Au-delà<br />de <em>l’assiette.</em></h2>
+          <h2 id="gal-titre" className="titre titre--xl">Au-delà<br />de <em>l’assiette</em></h2>
         </div>
       </div>
     </section>

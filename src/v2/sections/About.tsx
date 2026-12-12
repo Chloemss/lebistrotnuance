@@ -1,5 +1,4 @@
-import type { RefObject } from 'react'
-import { useParallax } from '../useParallax'
+import { HORAIRES_AFFICHAGE } from '../data'
 import './About.css'
 
 const ATOUTS = [
@@ -42,66 +41,24 @@ const ATOUTS = [
 ]
 
 export default function About() {
-  const contentRef = useParallax(-0.04) as RefObject<HTMLDivElement>
+  const aujourdhui = (new Date().getDay() + 6) % 7
 
   return (
-    <section className="About is--green" id="a-propos">
-      <div className="About__content" ref={contentRef}>
-        
+    <section className="About" id="a-propos" data-ground="creme" aria-labelledby="about-titre">
+      <div className="About__content">
         <header className="About__header">
-          <span className="About__eyebrow">Le bistrot des nuances · Villeneuve-Loubet</span>
-          
-          <h2 className="About__title">
-            <span className="About__title-line">
-              <span className="About__title-word">Restaurant,</span>
-            </span>
-            <span className="About__title-line">
-              <span className="About__title-word">Bar</span>
-            </span>
-            <span className="About__title-line">
-              <span className="About__title-word">&amp; <em>Lounge.</em></span>
-            </span>
-          </h2>
+          <p className="eyebrow">Le bistrot des nuances · Villeneuve-Loubet</p>
+          <h2 id="about-titre" className="titre">Restaurant, bar <br />&amp; <em>lounge</em></h2>
         </header>
 
         <div className="About__grid">
           <div className="About__apropos">
-            <span className="About__section-label">À propos</span>
+            <h3 className="About__section-label">À propos</h3>
             <p className="About__desc">
-Restaurant, bar & lounge pensé comme une guinguette contemporaine. Niché au cœur de Villeneuve-Loubet, ce lieu de vie hybride cultive l'art du bien-recevoir : cuisine maison généreuse, cocktails signatures et atmosphère chaleureuse.
+              Restaurant, bar &amp; lounge pensé comme une guinguette contemporaine. Niché au cœur de Villeneuve-Loubet,
+              ce lieu de vie hybride cultive l&apos;art du bien-recevoir : cuisine maison généreuse, cocktails signatures
+              et atmosphère chaleureuse.
             </p>
-          </div>
-
-          <div className="About__schedule">
-            <span className="About__section-label">Ouverture</span>
-            <div className="About__schedule-timeline">
-              <div className="About__schedule-slot">
-                <span className="About__schedule-days">Lundi — Mercredi</span>
-                <span className="About__schedule-hours">
-                  <span>7h30 – 15h</span>
-                </span>
-              </div>
-              <div className="About__schedule-slot">
-                <span className="About__schedule-days">Jeudi — Vendredi</span>
-                <span className="About__schedule-hours">
-                  <span>7h30 – 15h</span>
-                  <span>18h – 00h30</span>
-                </span>
-              </div>
-              <div className="About__schedule-slot">
-                <span className="About__schedule-days">Samedi</span>
-                <span className="About__schedule-hours">
-                  <span>10h – 15h</span>
-                  <span>18h – 00h30</span>
-                </span>
-              </div>
-              <div className="About__schedule-slot">
-                <span className="About__schedule-days">Dimanche</span>
-                <span className="About__schedule-hours">
-                  <span>10h – 17h</span>
-                </span>
-              </div>
-            </div>
             <div className="About__location">
               <span className="About__location-dot" aria-hidden="true" />
               <div>
@@ -110,9 +67,22 @@ Restaurant, bar & lounge pensé comme une guinguette contemporaine. Niché au c�
               </div>
             </div>
           </div>
+
+          <div className="About__schedule">
+            <h3 className="About__section-label">Ouverture</h3>
+            <dl className="About__schedule-timeline">
+              {HORAIRES_AFFICHAGE.map(h => (
+                <div key={h.jours} className={`About__schedule-slot${h.idx.includes(aujourdhui) ? ' is-today' : ''}`}>
+                  <dt className="About__schedule-days">{h.jours}</dt>
+                  <dd className="About__schedule-hours">
+                    {h.services.map(sv => <span key={sv}>{sv}</span>)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
 
-        {/* ── Nos atouts ── */}
         <ul className="About__features">
           {ATOUTS.map(a => (
             <li className="About__feature" key={a.label}>
@@ -125,24 +95,6 @@ Restaurant, bar & lounge pensé comme une guinguette contemporaine. Niché au c�
           ))}
         </ul>
       </div>
-
-      {/* ── Devanture 100vw ── */}
-      {/* <div className="About__figure">
-        <figure className="About__devanture">
-          <img
-            src="/devanture.jpg"
-            alt="La devanture du Bistrot des Nuances à Villeneuve-Loubet"
-            width="4250"
-            height="1963"
-            loading="lazy"
-            decoding="async"
-          />
-        </figure> */}
-        {/* Badge esthétique tournant pour habiller l'image */}
-        {/* <div className="About__badge" aria-hidden="true">
-          Bistrot<br/>des nuances
-        </div>
-      </div> */}
     </section>
   )
 }

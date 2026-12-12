@@ -35,7 +35,7 @@ export default function Footer() {
     <footer className="ft" ref={root} data-ground="blanc">
       <div className="ft__hero">
         <div className="ft__head" data-reveal>
-          <h2 className="titre titre--md">Passez boire<br />un verre. <em>À tout moment.</em></h2>
+          <h2 className="titre titre--md">Passez boire<br />un verre, <em>à toute heure</em></h2>
           <p className="ft__intro">
             Une terrasse sous les voiles, une cuisine maison généreuse, et des tables
             où l’on reste plus longtemps que prévu. Sans réservation, ou sur appel.

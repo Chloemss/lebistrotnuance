@@ -4,7 +4,7 @@ import { gsap, prefersReducedMotion } from '../lib'
 /* Section qui suit la scène d'ouverture (vidéo, ~9 s) : petit sur-titre,
    titre qui s'écrit mot par mot (flou → net), puis une grande photo large
    aux coins arrondis qui monte, avec une bulle. */
-const LIGNES = [['Du', 'café', 'du', 'matin'], ['aux', 'guirlandes', 'du', 'soir.']]
+const LIGNES = [['Du', 'café', 'du', 'matin'], ['aux', 'guirlandes', 'du', 'soir']]
 
 export default function Seconde() {
   const root = useRef<HTMLElement>(null)

@@ -3,7 +3,7 @@ import { useId } from 'react'
 /* Guirlande guinguette : un fil en feston, des ampoules accrochées dessous à intervalles réguliers.
    Fil, ampoules et halos sont dessinés dans un seul SVG : tout reste aligné à toutes les largeurs.
    variante « defilement » : l'allumage est piloté par la section (--on).
-   variante « scintille » : chaque halo respire doucement, à son propre rythme. */
+   les halos restent allumés, sans animation en boucle. */
 const W = 1440
 const H = 160
 const BORD = 6     // hauteur des points d'accroche du fil

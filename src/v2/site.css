@@ -161,24 +161,22 @@ ul { margin: 0; padding: 0; list-style: none; }
 .titre--loc { font-size: clamp(2.4rem, 4.6vw, 4.4rem); }
 
 /* Surtitre : les capitales Art déco de l'enseigne, ouvertes par le paraphe du logo */
+/* Surtitre : une ligne courte, l'ampoule de la guirlande en puce (signature du site) */
 .eyebrow {
-  display: inline-flex; align-items: center; gap: 0.85rem;
-  margin: 0 0 1.5rem;
-  font-family: var(--deco);
+  display: inline-flex; align-items: center; gap: 0.625rem;
+  margin: 0 0 1.25rem;
+  font-family: var(--sans);
   font-size: 0.95rem;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.3;
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.005em;
   color: var(--accent);
-  -webkit-text-stroke: 0.35px currentColor;
 }
 .eyebrow::before {
   content: ''; flex: none;
-  width: 2.7rem; height: 0.8rem;
-  background: currentColor;
-  -webkit-mask: var(--paraphe) center / contain no-repeat;
-  mask: var(--paraphe) center / contain no-repeat;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--ampoule);
+  box-shadow: 0 0 0 4px rgba(242, 174, 75, 0.2);
 }
 
 .lede { font-size: 1.1rem; color: var(--muted); max-width: 52ch; }
@@ -232,7 +230,7 @@ html.has-motion [data-reveal].is-in { opacity: 1; transform: none; }
 .progress {
   position: fixed; top: 0; left: 0; right: 0; z-index: 60;
   height: 2px;
-  background: linear-gradient(90deg, var(--terre), var(--braise) 45%, var(--ampoule));
+  background: var(--vif);
   transform: scaleX(0); transform-origin: 0 50%;
   pointer-events: none;
 }
@@ -246,12 +244,7 @@ html.has-motion [data-reveal].is-in { opacity: 1; transform: none; }
 .guirlande__douille { fill: #5C4433; }
 .guirlande__verre { filter: drop-shadow(0 0 4px rgba(242, 174, 75, 0.75)); }
 .bulb { opacity: var(--on, 1); }
-.guirlande--scintille .halo {
-  transform-box: fill-box; transform-origin: center;
-  animation: respire var(--duree, 4s) ease-in-out var(--delai, 0s) infinite alternate;
-}
-@keyframes respire { from { opacity: 0.4; transform: scale(0.82); } to { opacity: 1; transform: scale(1.08); } }
-@media (prefers-reduced-motion: reduce) { .guirlande--scintille .halo { animation: none; } }
+.guirlande .halo { opacity: 0.8; }
 
 /* ══════════════════ NAVIGATION ══════════════════ */
 .nav {
@@ -334,7 +327,7 @@ html.has-motion [data-reveal].is-in { opacity: 1; transform: none; }
 }
 .nav__sheet-link:hover { color: var(--ampoule); }
 .nav--open .nav__sheet-link { opacity: 1; transform: none; }
-.nav__sheet-num { font-family: var(--deco); font-size: 0.9rem; letter-spacing: 0.1em; color: var(--ampoule); }
+.nav__sheet-num { font-family: var(--sans); font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--ampoule); }
 .nav__sheet-foot { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.95rem; color: #BFAF99; }
 .nav__sheet-foot a { display: inline-flex; align-items: center; min-height: 44px; }
 
@@ -463,7 +456,7 @@ html.has-motion [data-reveal].is-in { opacity: 1; transform: none; }
   font-family: var(--serif); font-weight: 300; color: var(--creme);
   font-size: clamp(2.2rem, 4.4vw, 4.2rem); line-height: 1.03; letter-spacing: -0.03em;
 }
-.hero__ligne--accent { color: var(--ampoule); font-style: italic; }
+.hero__ligne--accent { color: var(--ampoule); }
 .hero__texte2 { margin-top: 1.5rem; max-width: 40ch; font-size: 0.95rem; line-height: 1.65; color: rgba(247, 239, 227, 0.82); }
 .hero__actions2 { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: 0.7rem; }
 
@@ -543,7 +536,7 @@ html.has-motion [data-reveal].is-in { opacity: 1; transform: none; }
   margin-top: clamp(2.5rem, 6vh, 4rem);
   display: grid; grid-template-columns: minmax(230px, 0.72fr) minmax(0, 2fr);
   background: var(--espresso); color: var(--creme);
-  border-radius: 28px; overflow: hidden;
+  border-radius: 24px; overflow: hidden;
   box-shadow: var(--shadow);
 }
 .carte__index {
@@ -558,7 +551,7 @@ html.has-motion [data-reveal].is-in { opacity: 1; transform: none; }
   color: rgba(247, 239, 227, 0.74);
   transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
 }
-.carte__num { flex: none; font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.14em; color: var(--ampoule); }
+.carte__num { flex: none; font-family: var(--sans); font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--ampoule); }
 .carte__tab:hover { background: rgba(247, 239, 227, 0.07); color: var(--creme); }
 .carte__tab[aria-selected='true'] { background: rgba(242, 174, 75, 0.15); color: var(--creme); }
 .carte__tab:focus-visible, .carte__panneau:focus-visible { outline: 2px solid var(--ampoule); outline-offset: 2px; }
@@ -570,7 +563,7 @@ html.has-motion [data-reveal].is-in { opacity: 1; transform: none; }
 }
 @keyframes carte-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
-.carte__cat { font-family: var(--serif); font-weight: 300; font-style: italic; font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.1; }
+.carte__cat { font-family: var(--serif); font-weight: 300; font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.1; }
 .carte__note { margin-top: 0.6rem; font-size: 0.9rem; color: rgba(247, 239, 227, 0.74); }
 .carte__liste ul { margin-top: 1.5rem; }
 .carte__plat { padding: 0.95rem 0; border-bottom: 1px solid rgba(247, 239, 227, 0.12); }
@@ -578,7 +571,7 @@ html.has-motion [data-reveal].is-in { opacity: 1; transform: none; }
 .carte__ligne { display: flex; align-items: baseline; gap: 0.75rem; }
 .carte__nom { font-family: var(--serif); font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.25; }
 .carte__pointilles { flex: 1; min-width: 1rem; align-self: end; margin-bottom: 0.3em; border-bottom: 1px dotted rgba(247, 239, 227, 0.35); }
-.carte__prix { flex: none; font-weight: 600; color: var(--ampoule); font-variant-numeric: tabular-nums lining-nums; }
+.carte__prix { flex: none; font-weight: 500; color: var(--ampoule); font-variant-numeric: tabular-nums lining-nums; }
 .carte__desc { margin-top: 0.3rem; max-width: 52ch; font-size: 0.92rem; line-height: 1.55; color: rgba(247, 239, 227, 0.74); }
 
 .carte__photo { position: sticky; top: calc(var(--nav-h) + 1.5rem); margin: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 5; background: #3A2A1F; }
@@ -661,7 +654,7 @@ html.has-motion [data-reveal].is-in { opacity: 1; transform: none; }
 .avis__card.is-focus .avis__avatar { background: var(--ampoule); color: var(--espresso); }
 .avis__texte { font-size: 0.95rem; line-height: 1.6; }
 .avis__auteur { margin-top: auto; display: flex; flex-direction: column; font-size: 0.85rem; color: #6B5444; }
-.avis__auteur strong { color: var(--espresso); font-weight: 600; font-size: 0.95rem; }
+.avis__auteur strong { color: var(--espresso); font-weight: 500; font-size: 0.95rem; }
 .avis__ctrl { max-width: var(--max); margin: 1rem auto 0; padding: 0 var(--pad); display: flex; justify-content: flex-end; }
 .avis__pause {
   width: 44px; height: 44px; border-radius: 50%;
@@ -703,7 +696,7 @@ html.has-motion [data-reveal].is-in { opacity: 1; transform: none; }
 .loc__result { min-height: 5.5rem; margin-top: 1.25rem; }
 .loc__big { display: block; font-family: var(--serif); font-weight: 300; font-size: clamp(2.8rem, 6vw, 4.4rem); line-height: 1; color: var(--accent); }
 .loc__sub { display: block; margin-top: 0.4rem; color: var(--muted); font-size: 0.95rem; }
-.loc__hint { color: var(--muted); font-style: italic; font-family: var(--serif); }
+.loc__hint { color: var(--muted); }
 .loc__err { color: #A3301A; }
 .loc__result .lien { margin-top: 0.5rem; }
 
@@ -766,7 +759,7 @@ html.has-motion [data-reveal].is-in { opacity: 1; transform: none; }
 /* ══════════════════ RÉSERVATION + NOUS CONTACTER (terracotta, comme le site déployé) ══════════════════ */
 .contact {
   position: relative; overflow: hidden;
-  padding: clamp(9rem, 18vh, 12rem) var(--pad) var(--section-y);
+  padding: clamp(8rem, 16vh, 10rem) var(--pad) var(--section-y);
   background: var(--braise); color: var(--creme);
   --fg: var(--creme); --muted: rgba(247, 239, 227, 0.8); --line: rgba(247, 239, 227, 0.28);
 }
@@ -790,14 +783,14 @@ a.contact__card:hover { background: rgba(247, 239, 227, 0.2); }
   width: 60px; height: 60px; border-radius: 50%; margin-bottom: 0.6rem;
   display: grid; place-items: center; background: rgba(247, 239, 227, 0.16);
 }
-.contact__k { font-family: var(--sans); font-weight: 400; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(247, 239, 227, 0.78); }
+.contact__k { font-family: var(--sans); font-weight: 400; font-size: 0.9rem; color: rgba(247, 239, 227, 0.82); }
 .contact__val { font-family: var(--serif); font-size: clamp(1.2rem, 2.2vw, 1.6rem); line-height: 1.25; overflow-wrap: anywhere; color: var(--creme); }
 .contact__horaires { margin: clamp(3rem, 7vh, 4rem) auto 0; max-width: 460px; }
 .contact__hrow {
   display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem;
   padding: 1rem 0; border-top: 1px solid var(--line);
 }
-.contact__hrow dt { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(247, 239, 227, 0.78); }
+.contact__hrow dt { font-size: 0.95rem; color: rgba(247, 239, 227, 0.82); }
 .contact__hrow dd { margin: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 0.2rem; }
 .contact__hrow dd strong { font-weight: 500; color: var(--creme); }
 .contact__nous { margin: clamp(3rem, 7vh, 4rem) auto 0; max-width: 898px; }
@@ -847,7 +840,7 @@ a.contact__card:hover { background: rgba(247, 239, 227, 0.2); }
   font-size: 0.92rem; transform: rotate(1deg);
   will-change: transform, opacity;
 }
-.ft__card span:first-child { font-weight: 600; }
+.ft__card span:first-child { font-weight: 500; }
 .ft__base {
   position: relative; max-width: var(--max); margin: 0 auto;
   padding: clamp(2.5rem, 6vh, 3.5rem) var(--pad) 2rem;
@@ -885,7 +878,7 @@ a.contact__card:hover { background: rgba(247, 239, 227, 0.2); }
 .locb__search {
   position: relative; z-index: 20;
   width: min(640px, calc(100% - var(--pad) * 2)); margin: 2.25rem auto 0;
-  padding: 1.1rem 1.25rem 0.35rem; border-radius: 28px;
+  padding: 1.1rem 1.25rem 0.35rem; border-radius: 24px;
   background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
 }
 .locb__search .loc__route-box { margin-top: 0; max-width: none; }
@@ -922,7 +915,7 @@ a.contact__card:hover { background: rgba(247, 239, 227, 0.2); }
 .map-card__photo img { width: 100%; height: 100%; object-fit: cover; }
 .map-card__tag {
   position: absolute; top: 0.55rem; right: 0.55rem; padding: 0.2rem 0.6rem; border-radius: 999px;
-  background: var(--surface); font-size: 0.72rem; font-weight: 500;
+  background: var(--surface); font-size: 0.75rem; font-weight: 500;
 }
 .map-card__nom { margin: 0.75rem 0.35rem 0; font-family: var(--serif); font-size: 1.12rem; line-height: 1.2; }
 .map-card__adr { margin: 0.2rem 0.35rem 0; font-size: 0.8rem; color: var(--muted); }
@@ -941,10 +934,8 @@ a.contact__card:hover { background: rgba(247, 239, 227, 0.2); }
 .locb__bulle {
   position: absolute; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; overflow: hidden;
   border: 3px solid var(--surface); box-shadow: 0 14px 26px -12px rgba(43, 28, 19, 0.55);
-  animation: bulle 7s ease-in-out infinite;
 }
 .locb__bulle img { width: 100%; height: 100%; object-fit: cover; }
-@keyframes bulle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 .has-route .locb__bulles, .has-route .map-card__in { opacity: 0; pointer-events: none; }
 .has-route .map-card__in { transform: translateY(10px); }
 
@@ -966,7 +957,6 @@ a.contact__card:hover { background: rgba(247, 239, 227, 0.2); }
   .locb__stats > div:nth-child(3) { border-left: 0; }
   .loc__map-wrap--scene .loc__map-ctrl { top: auto; bottom: 0.75rem; flex-direction: row; }
 }
-@media (prefers-reduced-motion: reduce) { .locb__bulle { animation: none; } }
 
 @media (max-width: 1100px) {
   .hero__foot { grid-template-columns: minmax(0, 1fr) auto; }
@@ -1015,8 +1005,7 @@ a.contact__card:hover { background: rgba(247, 239, 227, 0.2); }
 @media (max-width: 560px) {
   body { font-size: 1rem; }
   .nav__cta { display: none; }
-  .eyebrow { font-size: 0.82rem; letter-spacing: 0.18em; gap: 0.7rem; }
-  .eyebrow::before { width: 2.2rem; }
+  .eyebrow { font-size: 0.875rem; }
   .apropos__points { grid-template-columns: 1fr; }
   .contact__grid { grid-template-columns: 1fr; }
   .contact__grid > a + a { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }

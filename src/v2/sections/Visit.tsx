@@ -28,12 +28,12 @@ const IconFacebook = () => (
 
 export default function Visit() {
   return (
-    <section className="Visit" id="visit" aria-label="Nous trouver">
+    <section className="Visit" id="visit" data-ground="espresso" aria-label="Nous trouver">
       <div className="Visit__inner">
 
         {/* ── Adresse & itinéraire ── */}
         <div className="Visit__col">
-          <p className="Visit__eyebrow">Où nous trouver</p>
+          <p className="eyebrow">Où nous trouver</p>
           <h2 className="Visit__heading">Au cœur de<br/>Villeneuve-Loubet</h2>
           <address className="Visit__address">
             <span className="Visit__address-icon"><IconPin /></span>
@@ -52,7 +52,7 @@ export default function Visit() {
 
         {/* ── Contact ── */}
         <div className="Visit__col Visit__col--links">
-          <p className="Visit__eyebrow">Nous contacter</p>
+          <p className="eyebrow">Nous contacter</p>
           <div className="Visit__links">
 
             <a className="Visit__link" href="tel:+33497275604">

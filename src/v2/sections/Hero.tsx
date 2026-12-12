@@ -21,7 +21,7 @@ const TITRE_1 = [['Le', 'bistrot'], ['des', '*nuances']]
 const TITRE_2: { mots: string[]; accent?: boolean }[] = [
   { mots: ['Restaurant,', 'bar', '&', 'lounge'] },
   { mots: ['pensé', 'comme', 'une', 'guinguette'], accent: true },
-  { mots: ['contemporaine.'] },
+  { mots: ['contemporaine'] },
 ]
 const TEXTE_2 =
   "Niché au cœur de Villeneuve-Loubet, ce lieu de vie hybride cultive l'art du bien-recevoir : cuisine maison généreuse, cocktails signatures et atmosphère chaleureuse."
