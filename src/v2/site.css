@@ -367,8 +367,8 @@ html.has-motion [data-reveal].is-in { opacity: 1; transform: none; }
   position: relative;
   font-family: var(--serif);
   font-weight: 300;
-  font-size: clamp(3.3rem, 10.6vw, 10.5rem);
-  line-height: 0.88;
+  font-size: clamp(2.8rem, 6.6vw, 6.4rem);
+  line-height: 0.92;
   letter-spacing: -0.045em;
   font-variation-settings: 'SOFT' 30, 'WONK' 0;
 }
@@ -399,6 +399,87 @@ html.has-motion [data-reveal].is-in { opacity: 1; transform: none; }
 .hero__rating { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; font-size: 0.92rem; color: rgba(247, 239, 227, 0.86); transition: color 0.3s var(--ease); }
 .hero__rating strong { font-family: var(--serif); font-weight: 400; font-size: 1.25rem; color: var(--creme); }
 .hero__rating:hover { color: var(--ampoule); }
+
+/* ── Scène d'ouverture (vidéo 0 → 10 s) : mêmes cartes, rangée → pile → cascade ── */
+.hero__cards { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; --w: clamp(104px, 21vw, 252px); }
+.hero__card {
+  position: absolute; left: 50%; top: 50%;
+  width: var(--w); aspect-ratio: 4 / 5;
+  border-radius: 18px; overflow: hidden;
+  background: var(--img) center / cover no-repeat;
+  box-shadow: 0 0 0 1.5px rgba(247, 239, 227, 0.7), 0 28px 44px -24px rgba(0, 0, 0, 0.7);
+  will-change: transform, opacity;
+  pointer-events: auto; cursor: pointer; z-index: 1;
+  transition: scale 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+.hero__card:hover { z-index: 10; scale: 1.08; box-shadow: 0 0 0 1.5px rgba(247, 239, 227, 0.9), 0 40px 60px -24px rgba(0, 0, 0, 0.8); }
+.hero__card:nth-child(1) { z-index: 1; } .hero__card:nth-child(2) { z-index: 2; } .hero__card:nth-child(3) { z-index: 3; }
+.hero__card:nth-child(4) { z-index: 4; } .hero__card:nth-child(5) { z-index: 5; }
+
+/* bulles avec pointe, comme dans la vidéo */
+.hero__pop {
+  position: absolute; z-index: 11;
+  translate: -50% -100%;
+  padding: 0.5rem 1.05rem; border-radius: 999px;
+  background: var(--ampoule); color: var(--espresso);
+  font-family: var(--serif); font-style: italic; font-size: clamp(0.9rem, 1.3vw, 1.1rem); line-height: 1;
+  white-space: nowrap; box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.7);
+}
+.hero__pop::after {
+  content: ''; position: absolute; left: 50%; bottom: -6px; translate: -50% 0;
+  width: 12px; height: 12px; background: inherit; transform: rotate(45deg); border-radius: 2px;
+}
+.hero__pop1 { left: calc(50% + var(--k) * 0.62 * var(--w)); top: calc(50% - var(--w) * 0.625 - 18px); }
+.hero__pop2--a { left: 66%; top: 36%; background: var(--braise); color: var(--creme); }
+.hero__pop2--b { left: 86%; top: 50%; background: var(--creme); color: var(--espresso); }
+
+.hero__content { position: relative; z-index: 2; pointer-events: none; }
+.hero__content a, .hero__content button { pointer-events: auto; }
+.hero__ligne { display: block; }
+.hero__w1, .hero__w2 { display: inline-block; }
+
+/* temps 1 : titre centré en haut, texte et boutons centrés sous les cartes */
+.hero__head {
+  position: absolute; top: calc(var(--nav-h) + clamp(0.75rem, 3vh, 2.5rem)); left: 0; right: 0;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.hero__head .eyebrow { margin-bottom: 1rem; }
+.hero__head .hero__title { font-size: clamp(2.6rem, 5.6vw, 5.4rem); line-height: 0.95; }
+.hero .hero__foot {
+  position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(1.25rem, 4vh, 2.5rem);
+  display: flex; flex-direction: column; align-items: center; gap: 0.9rem; text-align: center;
+  margin: 0; padding: 0;
+}
+.hero .hero__foot .hero__lede { max-width: 46ch; font-size: 0.95rem; }
+.hero .hero__foot .hero__meta { flex-direction: row; align-items: center; gap: 1.25rem; text-align: center; }
+
+/* temps 2 : texte en haut à gauche, cascade à droite */
+.hero__scene2 {
+  position: absolute; left: var(--pad); top: calc(var(--nav-h) + clamp(1rem, 4vh, 3rem));
+  width: min(46%, 620px);
+}
+.hero__scene2 .eyebrow { margin-bottom: 1.1rem; }
+.hero__title2 {
+  font-family: var(--serif); font-weight: 300; color: var(--creme);
+  font-size: clamp(2.2rem, 4.4vw, 4.2rem); line-height: 1.03; letter-spacing: -0.03em;
+}
+.hero__ligne--accent { color: var(--ampoule); font-style: italic; }
+.hero__texte2 { margin-top: 1.5rem; max-width: 40ch; font-size: 0.95rem; line-height: 1.65; color: rgba(247, 239, 227, 0.82); }
+.hero__actions2 { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: 0.7rem; }
+
+@media (max-width: 899px) {
+  .hero__scene2 { width: auto; right: var(--pad); }
+  .hero__texte2 { display: none; }
+  .hero__pop2--a { left: 30%; top: 58%; } .hero__pop2--b { left: 72%; top: 70%; }
+}
+/* sans animation : la scène 2 se lit sous le titre, sans cascade */
+@media (prefers-reduced-motion: reduce) {
+  .hero { height: auto; min-height: 100svh; }
+  .hero__cards, .hero__pop2 { display: none; }
+  .hero__head, .hero .hero__foot, .hero__scene2 { position: relative; inset: auto; width: auto; }
+  .hero__content { padding: calc(var(--nav-h) + 2rem) var(--pad) 3rem; display: flex; flex-direction: column; gap: 3rem; }
+  .hero__card { transition: none; }
+}
 
 /* ══════════════════ À PROPOS (crème) ══════════════════ */
 .apropos { padding: var(--section-y) var(--pad); }
@@ -956,3 +1037,21 @@ a.contact__card:hover { background: rgba(247, 239, 227, 0.2); }
   .ft__pol, .ft__card { opacity: 1 !important; }
 }
 
+
+/* ══════════════════ SECONDE — titre mot par mot, grande photo large (vidéo ~9 s) ══════════════════ */
+.seconde { position: relative; padding: clamp(4rem, 10vh, 7rem) var(--pad) var(--section-y); color: var(--creme); }
+.seconde__inner { position: relative; max-width: var(--max); margin: 0 auto; }
+.seconde__eyebrow { margin-bottom: 1rem; }
+.seconde__titre { font-family: var(--serif); font-weight: 300; font-size: clamp(2.4rem, 4.8vw, 4.6rem); line-height: 1.02; letter-spacing: -0.03em; }
+.seconde__ligne { display: block; }
+.seconde__mot { display: inline-block; }
+.seconde__bulle {
+  position: absolute; right: 6%; top: clamp(3rem, 8vw, 6rem); z-index: 2;
+  padding: 0.5rem 1.05rem; border-radius: 999px; rotate: 8deg;
+  background: var(--ampoule); color: var(--espresso);
+  font-family: var(--serif); font-style: italic; font-size: 1.05rem; line-height: 1;
+  box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.7);
+}
+.seconde__photo { margin-top: clamp(2rem, 5vh, 3.5rem); border-radius: 22px; overflow: hidden; aspect-ratio: 16 / 7; will-change: transform; }
+.seconde__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+@media (max-width: 899px) { .seconde__photo { aspect-ratio: 4 / 3; } }

@@ -3,6 +3,7 @@ import Loader from '../components/Loader'
 import { marquerPret, useAnchorLinks, useGlobalMotion, useGround, useSmoothScroll } from './lib'
 import Nav from './sections/Nav'
 import Hero from './sections/Hero'
+import Seconde from './sections/Seconde'
 import About from './sections/About'
 import Visit from './sections/Visit'
 import Manifeste from './sections/Manifeste'
@@ -37,6 +38,7 @@ export default function App() {
       <Nav />
       <main id="contenu">
         <Hero />
+        <Seconde />
         <About />
         <Visit />
         <Manifeste />
