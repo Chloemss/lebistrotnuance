@@ -1,0 +1,145 @@
+/* ═══════════════════════════════════════════════════════
+   VISIT — « Où nous trouver » / « Nous contacter »
+   fond espresso, deux colonnes, cartes de contact
+═══════════════════════════════════════════════════════ */
+
+.Visit {
+  position: relative;
+  overflow: hidden;
+  background: var(--espresso);
+  color: var(--creme);
+  padding: clamp(4.5rem, 9vh, 7.5rem) var(--pad);
+}
+
+.Visit__inner {
+  position: relative; z-index: 1;
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(3rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.Visit__col { display: flex; flex-direction: column; min-width: 0; }
+
+.Visit__eyebrow {
+  font-family: var(--sans);
+  font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ampoule);
+  margin: 0 0 1.2rem;
+}
+
+.Visit__heading {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  font-weight: 300; font-style: italic;
+  line-height: 1.08;
+  color: var(--creme);
+  margin: 0 0 1.8rem;
+}
+
+.Visit__address {
+  font-style: normal;
+  font-family: var(--sans);
+  font-size: 0.95rem; font-weight: 300;
+  line-height: 1.8;
+  color: rgba(247, 239, 227, 0.7);
+  display: flex; align-items: flex-start; gap: 0.7rem;
+  margin-bottom: 1.8rem;
+}
+.Visit__address-icon {
+  width: 16px; height: 16px;
+  margin-top: 4px; flex-shrink: 0;
+  color: var(--ampoule);
+}
+
+.Visit__map-link {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  width: fit-content; min-height: 44px;
+  font-family: var(--sans);
+  font-size: 0.74rem; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--creme);
+  border-bottom: 1.5px solid rgba(247, 239, 227, 0.35);
+  padding-bottom: 3px;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.Visit__map-link:hover { color: var(--ampoule); border-color: var(--ampoule); }
+.Visit__map-link svg { width: 14px; height: 14px; transition: transform 0.3s var(--ease); }
+.Visit__map-link:hover svg { transform: translateX(3px); }
+
+/* ── Cartes de contact ── */
+.Visit__links {
+  display: flex; flex-direction: column;
+  gap: 0.75rem;
+}
+
+.Visit__link {
+  position: relative;
+  display: flex; align-items: center; gap: 1rem;
+  min-height: 84px;
+  padding: 1.1rem 1.25rem;
+  border-radius: 18px;
+  background: rgba(247, 239, 227, 0.05);
+  border: 1px solid rgba(247, 239, 227, 0.12);
+  color: inherit; text-decoration: none;
+  transition:
+    background-color 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+.Visit__link:hover {
+  background: rgba(247, 239, 227, 0.1);
+  border-color: rgba(242, 174, 75, 0.55);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 30px -22px rgba(0, 0, 0, 0.7);
+}
+.Visit__link:focus-visible {
+  outline: 2px solid var(--ampoule);
+  outline-offset: 4px;
+}
+
+.Visit__link-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: rgba(242, 174, 75, 0.14);
+  color: var(--ampoule);
+  transition: background-color 0.35s var(--ease), color 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.Visit__link-icon svg { width: 20px; height: 20px; }
+.Visit__link:hover .Visit__link-icon {
+  background: var(--ampoule);
+  color: var(--espresso);
+  transform: scale(1.06);
+}
+
+.Visit__link-text { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.Visit__link-text em {
+  font-style: normal;
+  font-family: var(--sans);
+  font-size: 0.66rem; font-weight: 500;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: rgba(247, 239, 227, 0.62);
+}
+.Visit__link-text span {
+  font-family: var(--sans);
+  font-size: 0.97rem; font-weight: 500;
+  color: var(--creme);
+  overflow-wrap: anywhere;
+}
+
+/* ── Responsive ── */
+@media (max-width: 720px) {
+  .Visit__inner { grid-template-columns: 1fr; gap: 2.8rem; }
+}
+
+/* ── Mouvement réduit : pas de déplacement, seulement les couleurs ── */
+@media (prefers-reduced-motion: reduce) {
+  .Visit__link, .Visit__link:hover { transform: none; }
+  .Visit__link:hover .Visit__link-icon { transform: none; }
+  .Visit__map-link:hover svg { transform: none; }
+}

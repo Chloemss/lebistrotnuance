@@ -5,8 +5,10 @@ export default function Faq() {
     <section className="faq" data-ground="sable" aria-labelledby="faq-titre">
       <div className="faq__grid">
         <header data-reveal>
-          <p className="eyebrow">Bon à savoir</p>
-          <h2 id="faq-titre" className="titre">Questions<br /><em>fréquentes</em></h2>
+          <p className="eyebrow">FAQ</p>
+          <h2 id="faq-titre" className="titre">Des <em>questions ?</em></h2>
+          <p className="lede">Tout ce que vous voulez savoir avant de pousser la porte.</p>
+          <a className="lien" href="#contact">Nous contacter <span aria-hidden="true">→</span></a>
         </header>
         <div className="faq__list" data-reveal>
           {FAQ.map(f => (
