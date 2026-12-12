@@ -6,7 +6,6 @@ import Hero from './sections/Hero'
 import Seconde from './sections/Seconde'
 import About from './sections/About'
 import Visit from './sections/Visit'
-import Manifeste from './sections/Manifeste'
 import Carte from './sections/Carte'
 import Galerie from './sections/Galerie'
 import Avis from './sections/Avis'
@@ -41,7 +40,6 @@ export default function App() {
         <Seconde />
         <About />
         <Visit />
-        <Manifeste />
         <Carte />
         <Galerie />
         <Avis />

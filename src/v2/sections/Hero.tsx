@@ -105,7 +105,7 @@ export default function Hero() {
   }, [])
 
   return (
-    <section className="hero" ref={root} id="top" data-ground="espresso" aria-labelledby="hero-titre">
+    <section className="hero" ref={root} id="top" data-ground="creme" aria-labelledby="hero-titre">
       <div className="hero__cards" aria-hidden="true">
         {CARTES.map(c => (
           <span key={c.img} className="hero__card"

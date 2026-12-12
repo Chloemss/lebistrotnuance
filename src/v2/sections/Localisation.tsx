@@ -214,7 +214,7 @@ function MapView({ route }: { route: [number, number][] | null }) {
     g.clearLayers()
     if (!route || route.length < 2) { cadrer(m, null); return }
     const line = L.polyline(route, { color: '#A34A1E', weight: 5, opacity: 0.92, lineCap: 'round', lineJoin: 'round' })
-    const start = L.circleMarker(route[0], { radius: 7, color: '#2B1C13', weight: 3, fillColor: '#F7EFE3', fillOpacity: 1 })
+    const start = L.circleMarker(route[0], { radius: 7, color: '#2B1C13', weight: 3, fillColor: '#FFFFFF', fillOpacity: 1 })
     g.addLayer(line).addLayer(start)
     cadrer(m, route, true)
   }, [route])

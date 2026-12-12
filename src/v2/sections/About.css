@@ -8,7 +8,7 @@
 }
 .About__section-label { display: block; margin-bottom: 1.25rem; font-family: var(--sans); font-size: 0.875rem; font-weight: 500; color: var(--muted); }
 
-.About__desc { max-width: 40ch; font-family: var(--serif); font-weight: 300; font-size: clamp(1.25rem, 1.8vw, 1.6rem); line-height: 1.5; color: var(--fg); }
+.About__desc { max-width: 40ch; font-family: var(--serif); font-weight: 400; font-size: clamp(1.25rem, 1.8vw, 1.6rem); line-height: 1.5; color: var(--fg); }
 
 .About__location { display: flex; align-items: center; gap: 1rem; margin-top: 2.5rem; }
 .About__location-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ampoule); box-shadow: 0 0 0 4px rgba(242, 174, 75, 0.2); }

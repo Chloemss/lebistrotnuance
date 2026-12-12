@@ -25,7 +25,7 @@ export default function Seconde() {
   }, [])
 
   return (
-    <section className="seconde" id="seconde" ref={root} data-ground="espresso" aria-labelledby="seconde-titre">
+    <section className="seconde" id="seconde" ref={root} data-ground="sable" aria-labelledby="seconde-titre">
       <div className="seconde__inner">
         <p className="eyebrow seconde__eyebrow">Sous les voiles et les guirlandes</p>
         <h2 id="seconde-titre" className="seconde__titre">

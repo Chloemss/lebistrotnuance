@@ -1,6 +1,5 @@
 import { CONTACT, HORAIRES_AFFICHAGE } from '../data'
 import { useStatut } from '../lib'
-import Guirlande from './Guirlande'
 
 /* Réservation (bloc terracotta du site déployé) : titre centré, deux cartes (téléphone, e-mail),
    horaires en lignes, puis « Nous contacter ». Les horaires viennent de HORAIRES_AFFICHAGE. */
@@ -22,7 +21,6 @@ export default function Contact() {
 
   return (
     <section className="contact" id="contact" aria-labelledby="contact-titre">
-      <Guirlande />
 
       <div className="contact__inner">
         <header className="contact__head" data-reveal>
