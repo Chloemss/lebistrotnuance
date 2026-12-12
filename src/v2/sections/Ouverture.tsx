@@ -4,7 +4,8 @@ import { CONTACT, NOTE } from '../data'
 
 /* Ouverture classique : la terrasse en plein écran sous un voile sombre,
    le nom, une phrase, deux boutons et une ligne d'infos pratiques.
-   Au chargement, la photo se pose doucement et le texte monte en fondu. */
+   Au chargement, la photo se pose doucement et le texte monte en fondu ;
+   au défilement, la photo glisse moins vite que la page et le texte s'efface. */
 export default function Ouverture() {
   const root = useRef<HTMLElement>(null)
   const statut = useStatut()
@@ -19,6 +20,10 @@ export default function Ouverture() {
         .to('.ouv__img', { scale: 1, duration: 2.4, ease: 'power2.out' }, 0)
         .to('.ouv__anim', { autoAlpha: 1, y: 0, duration: 1, stagger: 0.12 }, 0.3)
       annuler = quandPret(() => intro.play())
+
+      const sortie = { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true }
+      gsap.to('.ouv__fond', { yPercent: 18, ease: 'none', scrollTrigger: sortie })
+      gsap.to('.ouv__bas', { y: -70, opacity: 0, ease: 'none', scrollTrigger: { ...sortie, end: 'bottom 35%' } })
     }, root)
     return () => { annuler(); ctx.revert() }
   }, [])
@@ -31,6 +36,7 @@ export default function Ouverture() {
              width="1980" height="1480" decoding="async" {...{ fetchpriority: 'high' }} />
       </div>
 
+      <div className="ouv__bas">
       <div className="ouv__contenu">
         <p className="ouv__sur ouv__anim">Restaurant, bar & lounge · Villeneuve-Loubet</p>
         <h1 id="ouv-titre" className="ouv__titre ouv__anim">Le Bistrot <br />des Nuances</h1>
@@ -53,6 +59,7 @@ export default function Ouverture() {
         <li>{CONTACT.adresse}, Villeneuve-Loubet</li>
         <li><a href="#avis"><strong>{NOTE.valeur}</strong> / 5 · {NOTE.total} avis Google</a></li>
       </ul>
+      </div>
     </section>
   )
 }

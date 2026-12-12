@@ -42,7 +42,7 @@ export default function Galerie() {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: root.current, start: 'top top', end: () => `+=${window.innerHeight * 1.9}`,
-          pin: true, scrub: 1, invalidateOnRefresh: true,
+          pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
         },
       })
       // 1. la photo du centre recule depuis le plein écran

@@ -13,6 +13,7 @@ export default function Nav() {
   const [solid, setSolid]   = useState(false)
   const [hidden, setHidden] = useState(false)
   const [open, setOpen]     = useState(false)
+  const [actif, setActif]   = useState<string | null>(null)
   const barre = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
@@ -36,6 +37,19 @@ export default function Nav() {
     return () => st.kill()
   }, [])
 
+  // section en cours : son lien est souligné (et annoncé aux lecteurs d'écran)
+  useEffect(() => {
+    const triggers = LIENS.map(l => {
+      const el = document.querySelector<HTMLElement>(l.href)
+      if (!el) return null
+      return ScrollTrigger.create({
+        trigger: el, start: 'top 50%', end: 'bottom 50%',
+        onToggle: self => setActif(a => self.isActive ? l.href : a === l.href ? null : a),
+      })
+    })
+    return () => triggers.forEach(t => t?.kill())
+  }, [])
+
   useEffect(() => {
     document.documentElement.classList.toggle('is-menu-open', open)
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
@@ -56,7 +70,10 @@ export default function Nav() {
           </a>
 
           <nav className="nav__links" aria-label="Navigation principale">
-            {LIENS.map(l => <a key={l.href} href={l.href} className="nav__link">{l.label}</a>)}
+            {LIENS.map(l => (
+              <a key={l.href} href={l.href} className={`nav__link${actif === l.href ? ' is-actif' : ''}`}
+                 aria-current={actif === l.href ? 'true' : undefined}>{l.label}</a>
+            ))}
           </nav>
 
           <div className="nav__right">

@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { SplitText } from 'gsap/SplitText'
 import Lenis from 'lenis'
 import { HORAIRES, JOURS } from './data'
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger, SplitText)
+// mobile : la barre d'adresse qui apparaît/disparaît ne recalcule plus tout (pas d'à-coup)
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -51,6 +54,18 @@ export function computeStatut(): Statut {
   return { ouvert: false, texte: 'Fermé', jour: day, soir }
 }
 
+/* L'heure qu'il est au bistrot (« 14h32 »), mise à jour toutes les 15 secondes */
+export const heureParis = () => formatHeure(parisNow().minutes)
+
+export function useHeure() {
+  const [heure, setHeure] = useState(heureParis)
+  useEffect(() => {
+    const id = window.setInterval(() => setHeure(heureParis()), 15_000)
+    return () => window.clearInterval(id)
+  }, [])
+  return heure
+}
+
 export function useStatut() {
   const [statut, setStatut] = useState<Statut>(() => computeStatut())
   useEffect(() => {
@@ -88,7 +103,7 @@ export function useSmoothScroll() {
   useEffect(() => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
     if (prefersReducedMotion()) return
-    lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95, smoothWheel: true })
+    lenis = new Lenis({ lerp: 0.08, wheelMultiplier: 1, touchMultiplier: 1.2, smoothWheel: true })
     if (!pret) lenis.stop()
     lenis.on('scroll', ScrollTrigger.update)
     const tick = (t: number) => lenis?.raf(t * 1000)
@@ -139,7 +154,6 @@ export function useGround() {
     // une section épinglée vit dans son « pin-spacer », plus haut qu'elle : on suit celui-ci
     const zone = (s: HTMLElement) =>
       s.parentElement?.classList.contains('pin-spacer') ? s.parentElement : s
-    const derniere = sections.length - 1
 
     // si deux zones se chevauchent (bas de page), la plus basse l'emporte
     let triggers: ScrollTrigger[] = []
@@ -148,10 +162,10 @@ export function useGround() {
         if (triggers[i].isActive) { poser(sections[i].dataset.ground); return }
       }
     }
-    triggers = sections.map((s, i) => ScrollTrigger.create({
+    // la section qui occupe le milieu de l'écran donne sa nuance (le pied de page compris : il dépasse la moitié de l'écran)
+    triggers = sections.map(s => ScrollTrigger.create({
       trigger: zone(s),
-      // le pied de page, plus court qu'un écran, prend la main dès qu'il en occupe un bon tiers
-      start: i === derniere ? 'top 65%' : 'top 50%',
+      start: 'top 50%',
       end: 'bottom 50%',
       onToggle: maj,
     }))
@@ -181,19 +195,34 @@ export function useGlobalMotion() {
     document.fonts?.ready.then(refresh)
 
     let triggers: ScrollTrigger[] = []
+    let decoupes: SplitText[] = []
     if (prefersReducedMotion()) html.classList.remove('has-motion')
     else {
       html.classList.add('has-motion')
       triggers = ScrollTrigger.batch('[data-reveal]', {
-        start: 'top 88%',
+        start: 'top 90%',
         once: true,
         onEnter: els => els.forEach((el, i) => {
           (el as HTMLElement).style.setProperty('--i', String(i))
           el.classList.add('is-in')
         }),
       })
+      // titres [data-split] : chaque ligne monte depuis son propre cache ;
+      // redécoupés si la largeur change ou quand les polices arrivent
+      decoupes = gsap.utils.toArray<HTMLElement>('[data-split]').map(el => SplitText.create(el, {
+        type: 'lines', mask: 'lines', linesClass: 'ligne', autoSplit: true,
+        onSplit: self => gsap.from(self.lines, {
+          yPercent: 125, duration: 1.2, ease: 'expo.out', stagger: 0.09,
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        }),
+      }))
     }
-    return () => { actif = false; window.removeEventListener('load', refresh); triggers.forEach(t => t.kill()) }
+    return () => {
+      actif = false
+      window.removeEventListener('load', refresh)
+      triggers.forEach(t => t.kill())
+      decoupes.forEach(d => d.revert())
+    }
   }, [])
 }
 

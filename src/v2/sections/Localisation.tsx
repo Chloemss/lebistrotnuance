@@ -3,6 +3,7 @@ import type React from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { CONTACT, NOTE } from '../data'
+import { useStatut } from '../lib'
 
 
 /* Coordonnées du lieu (1 Avenue de la Libération) */
@@ -175,6 +176,7 @@ const BULLES = [
 ]
 
 function MapView({ route }: { route: [number, number][] | null }) {
+  const statut = useStatut()
   const el = useRef<HTMLDivElement>(null)
   const map = useRef<L.Map>()
   const layer = useRef<L.LayerGroup>()
@@ -213,8 +215,8 @@ function MapView({ route }: { route: [number, number][] | null }) {
     if (!m || !g) return
     g.clearLayers()
     if (!route || route.length < 2) { cadrer(m, null); return }
-    const line = L.polyline(route, { color: '#A34A1E', weight: 5, opacity: 0.92, lineCap: 'round', lineJoin: 'round' })
-    const start = L.circleMarker(route[0], { radius: 7, color: '#2B1C13', weight: 3, fillColor: '#FFFFFF', fillOpacity: 1 })
+    const line = L.polyline(route, { color: '#31511B', weight: 5, opacity: 0.92, lineCap: 'round', lineJoin: 'round' })
+    const start = L.circleMarker(route[0], { radius: 7, color: '#262614', weight: 3, fillColor: '#FFFFFF', fillOpacity: 1 })
     g.addLayer(line).addLayer(start)
     cadrer(m, route, true)
   }, [route])
@@ -240,7 +242,9 @@ function MapView({ route }: { route: [number, number][] | null }) {
           <p className="map-card__adr">{CONTACT.adresse}, Villeneuve-Loubet</p>
           <div className="map-card__infos"><span>★ {NOTE.valeur} · {NOTE.total} avis</span><span>20–30 €</span></div>
           <div className="map-card__pied">
-            <span>Sans réservation</span>
+            <span className={`status ${statut.ouvert ? 'status--open' : ''}`}>
+              <span className="status__dot" aria-hidden="true" />{statut.ouvert ? 'Ouvert' : 'Fermé'}
+            </span>
             <a href={CONTACT.maps} target="_blank" rel="noopener noreferrer">Itinéraire</a>
           </div>
         </article>
@@ -271,7 +275,7 @@ export default function Localisation() {
     <section className="locb" id="localisation" data-ground="creme" aria-labelledby="loc-titre">
       <header className="locb__head" data-reveal>
         <p className="eyebrow">Où nous trouver</p>
-        <h2 id="loc-titre" className="titre titre--loc">Au cœur de <em className="nowrap">Villeneuve-Loubet</em></h2>
+        <h2 id="loc-titre" className="titre titre--loc" data-split>Au cœur de <em className="nowrap">Villeneuve-Loubet</em></h2>
         <p className="locb__lede">
           {CONTACT.adresse}, {CONTACT.ville}. Indiquez votre point de départ, on calcule le trajet en temps réel.
         </p>

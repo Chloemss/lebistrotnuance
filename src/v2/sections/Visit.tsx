@@ -28,7 +28,7 @@ const IconFacebook = () => (
 
 export default function Visit() {
   return (
-    <section className="Visit" id="visit" data-ground="espresso" aria-label="Nous trouver">
+    <section className="Visit g-espresso" id="visit" data-ground="creme" aria-label="Nous trouver">
       <div className="Visit__inner">
 
         {/* ── Adresse & itinéraire ── */}

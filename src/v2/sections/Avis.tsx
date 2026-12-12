@@ -105,7 +105,7 @@ export default function Avis() {
       <header className="avis__head">
         <div data-reveal>
           <p className="eyebrow">Ils en parlent</p>
-          <h2 id="avis-titre" className="titre">Vos avis,<br /><em>notre fierté</em></h2>
+          <h2 id="avis-titre" className="titre" data-split>Vos avis,<br /><em>notre fierté</em></h2>
         </div>
         <div className="avis__note-line" data-reveal>
           <span className="avis__note"><strong>{NOTE.valeur}</strong><small>/5</small></span>

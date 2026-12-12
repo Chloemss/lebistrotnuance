@@ -1,9 +1,8 @@
 import { Fragment, useLayoutEffect, useRef } from 'react'
 import type { CSSProperties } from 'react'
-import { gsap, prefersReducedMotion, quandPret, useStatut } from '../lib'
-import { NOTE } from '../data'
+import { gsap, prefersReducedMotion, quandPret, ScrollTrigger } from '../lib'
 
-/* Scène d'ouverture, reprise de la vidéo (0 → 10 s) :
+/* Scène des cartes, reprise de la vidéo (0 → 10 s) :
    1. une pile de cartes arrive, le titre centré apparaît mot par mot (flou → net) ;
    2. les cartes s'éventent en rangée, deux bulles apparaissent ;
    3. au défilement, l'écran reste figé : le titre remonte, les cartes se referment en pile ;
@@ -17,27 +16,24 @@ const CARTES = [
   { img: 'planche-melon', r: -5, dy: 3 },
 ]
 
-const TITRE_1 = [['Le', 'bistrot'], ['des', '*nuances']]
+const TITRE_1 = [['Un', 'lieu,'], ['mille', '*nuances']]
 const TITRE_2: { mots: string[]; accent?: boolean }[] = [
   { mots: ['Restaurant,', 'bar', '&', 'lounge'] },
   { mots: ['pensé', 'comme', 'une', 'guinguette'], accent: true },
   { mots: ['contemporaine'] },
 ]
-const TEXTE_2 =
-  "Niché au cœur de Villeneuve-Loubet, ce lieu de vie hybride cultive l'art du bien-recevoir : cuisine maison généreuse, cocktails signatures et atmosphère chaleureuse."
 
 /* écart entre les cartes de la rangée (en % de leur largeur) */
 const PAS_RANGEE = 58
 
 export default function Hero() {
-  const statut = useStatut()
   const root = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
     if (prefersReducedMotion()) return
     let annuler = () => {}
     const mm = gsap.matchMedia()
-    const ctx = gsap.context(() => {
+    const ctx = gsap.context((self) => {
       const cartes = gsap.utils.toArray<HTMLElement>('.hero__card')
       gsap.set(cartes, { xPercent: -50, yPercent: -50 })
       gsap.set('.hero__scene2', { autoAlpha: 0 })
@@ -52,7 +48,6 @@ export default function Hero() {
         .fromTo('.hero__w1',
           { opacity: 0, filter: 'blur(10px)' },
           { opacity: 1, filter: 'blur(0px)', duration: 0.9, stagger: 0.12, ease: 'power2.out' }, 0.2)
-        .from('.hero__fade', { y: 18, opacity: 0, duration: 1.1, stagger: 0.08 }, 1.1)
         .to(cartes, {
           xPercent: (i: number) => -50 + (i - 2) * PAS_RANGEE,
           yPercent: (i: number) => -50 + CARTES[i].dy,
@@ -60,7 +55,14 @@ export default function Hero() {
           duration: 1.4, ease: 'expo.inOut',
         }, 0.9)
         .fromTo('.hero__pop1', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, stagger: 0.2, ease: 'back.out(2)' }, 1.9)
-      annuler = quandPret(() => intro.play())
+      // jouée quand la scène arrive à l'écran (elle est sous l'ouverture plein écran)
+      annuler = quandPret(() => self.add(() => {
+        const st = ScrollTrigger.create({
+          trigger: root.current, start: 'top 75%', end: 'max',
+          onEnter: () => intro.play(),
+        })
+        if (st.progress > 0) intro.progress(1)
+      }))
 
       // ── défilement : scène figée, les mêmes cartes voyagent
       mm.add({ large: '(min-width: 900px)', petit: '(max-width: 899px)' }, (c) => {
@@ -75,12 +77,13 @@ export default function Hero() {
           defaults: { ease: 'power2.inOut' },
           scrollTrigger: {
             trigger: root.current, start: 'top top', end: '+=170%',
-            pin: true, scrub: 0.6, invalidateOnRefresh: true,
+            pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true,
+            // défilement rapide : l'ouverture se termine net avant que la scène ne bouge
+            onEnter: () => intro.progress(1),
           },
         })
-        // 1. le titre et le bas de page remontent, les bulles s'effacent
+        // 1. le titre remonte, les bulles s'effacent
         tl.to('.hero__head', { yPercent: -80, opacity: 0, duration: 1 }, 0)
-          .to('.hero__foot', { y: 60, opacity: 0, duration: 0.7 }, 0)
           .to('.hero__pop1', { scale: 0, opacity: 0, duration: 0.4, stagger: 0.05 }, 0)
         // 2. les cartes se referment en une pile au centre
           .fromTo(cartes,
@@ -120,7 +123,6 @@ export default function Hero() {
       <div className="hero__content">
         {/* temps 1 : titre centré au-dessus des cartes */}
         <div className="hero__head">
-          <p className="eyebrow hero__fade">Villeneuve-Loubet · Restaurant, bar & lounge</p>
           <h2 id="hero-titre" className="hero__title">
             {TITRE_1.map((ligne, l) => (
               <span key={l} className="hero__ligne">
@@ -137,26 +139,9 @@ export default function Hero() {
           </h2>
         </div>
 
-        <div className="hero__foot">
-          <p className="hero__lede hero__fade">
-            Une terrasse sous les voiles, une cuisine maison généreuse,
-            du café du matin aux guirlandes du soir.
-          </p>
-          <div className="hero__actions hero__fade">
-            <a href="#carte" className="btn">Voir la carte</a>
-            <a href="#localisation" className="btn btn--ghost">Venir nous voir</a>
-          </div>
-          <div className="hero__meta hero__fade">
-            <span className={`status ${statut.ouvert ? 'status--open' : ''}`} role="status">
-              <span className="status__dot" aria-hidden="true" />{statut.texte}
-            </span>
-            <a className="hero__rating" href="#avis"><strong>{NOTE.valeur}</strong> / 5 · {NOTE.total} avis Google</a>
-          </div>
-        </div>
-
         {/* temps 2 : texte à gauche, cartes en cascade à droite */}
         <div className="hero__scene2">
-          <p className="eyebrow hero__fade2">Guinguette contemporaine</p>
+          <p className="eyebrow hero__fade2">L’esprit du lieu</p>
           <h2 className="hero__title2">
             {TITRE_2.map((l, k) => (
               <span key={k} className={`hero__ligne${l.accent ? ' hero__ligne--accent' : ''}`}>
@@ -169,7 +154,6 @@ export default function Hero() {
               </span>
             ))}
           </h2>
-          <p className="hero__texte2 hero__fade2">{TEXTE_2}</p>
           <div className="hero__actions2 hero__fade2">
             <a href="#carte" className="btn">Voir la carte</a>
             <a href="#a-propos" className="btn btn--ghost">En savoir plus</a>

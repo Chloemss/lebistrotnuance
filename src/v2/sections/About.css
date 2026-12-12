@@ -1,55 +1,84 @@
-/* ══════════════════ À PROPOS (crème) — repris du site en ligne, aligné sur le nuancier ══════════════════ */
+/* ══════════════════ À PROPOS (ivoire) — le lieu, trois portes en photo, le pratique ══════════════════ */
 .About { padding: var(--section-y) var(--pad); }
-.About__content { max-width: var(--max); margin: 0 auto; display: flex; flex-direction: column; gap: clamp(3rem, 8vh, 5rem); }
+.About__content { max-width: var(--max); margin: 0 auto; display: flex; flex-direction: column; gap: clamp(2.5rem, 7vh, 4.5rem); }
 
-.About__grid {
-  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(3rem, 7vw, 8rem);
+.About__header {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 1.5rem 4rem; align-items: end;
+}
+.About__desc { font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); line-height: 1.6; color: var(--muted); }
+
+/* trois portes d'entrée en photo */
+.About__portes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.2vw, 1.75rem); }
+.About__porte {
+  position: relative; display: block; aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden;
+  background: var(--sable); color: #FFFCEC; isolation: isolate;
+}
+.About__porte img { width: 100%; height: 100%; object-fit: cover; display: block; transition: scale 0.9s var(--ease); }
+.About__porte::after {
+  content: ''; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, rgba(20, 22, 10, 0) 50%, rgba(20, 22, 10, 0.62) 100%);
+}
+.About__porte-titre {
+  position: absolute; left: 1.25rem; bottom: 1.25rem; z-index: 2;
+  font-family: var(--serif); font-weight: 600; font-size: clamp(1.125rem, 1.6vw, 1.375rem); letter-spacing: -0.015em; line-height: 1.2;
+}
+.About__porte-fleche {
+  position: absolute; right: 1rem; bottom: 1rem; z-index: 2;
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: #FFFCEC; color: #31511B;
+  transition: transform 0.45s var(--ease), background-color 0.3s var(--ease);
+}
+.About__porte-fleche svg { width: 18px; height: 18px; }
+.About__porte:hover img { scale: 1.05; }
+.About__porte:hover .About__porte-fleche { transform: translateX(3px); background: #DDE5B6; }
+.About__porte:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* le pratique : horaires à gauche, atouts à droite */
+.About__pratique {
+  display: grid; grid-template-columns: minmax(0, 36rem); gap: clamp(2.5rem, 6vw, 6rem);
   padding-top: clamp(2rem, 5vh, 3rem); border-top: 1px solid var(--line);
 }
-.About__section-label { display: block; margin-bottom: 1.25rem; font-family: var(--sans); font-size: 0.875rem; font-weight: 500; color: var(--muted); }
-
-.About__desc { max-width: 40ch; font-family: var(--serif); font-weight: 400; font-size: clamp(1.25rem, 1.8vw, 1.6rem); line-height: 1.5; color: var(--fg); }
-
-.About__location { display: flex; align-items: center; gap: 1rem; margin-top: 2.5rem; }
-.About__location-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ampoule); box-shadow: 0 0 0 4px rgba(242, 174, 75, 0.2); }
-.About__location-name { display: block; font-size: 1rem; font-weight: 500; }
-.About__location-coords { display: block; margin-top: 0.25rem; font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-
-.About__schedule-timeline { display: flex; flex-direction: column; }
-.About__schedule-slot {
+.About__label { margin: 0 0 1rem; font-family: var(--sans); font-size: 0.875rem; font-weight: 600; color: var(--accent); }
+.About__creneaux { margin: 0; }
+.About__creneau {
   display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem;
-  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  padding: 0.875rem 0; border-bottom: 1px solid var(--line);
 }
-.About__schedule-slot:first-child { border-top: 1px solid var(--line); }
-.About__schedule-days { font-size: 0.95rem; color: var(--muted); }
-.About__schedule-hours {
-  margin: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem;
-  font-family: var(--serif); font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.3;
-  font-variant-numeric: tabular-nums lining-nums; text-align: right;
+.About__creneau dt { display: flex; align-items: center; gap: 0.625rem; color: var(--muted); }
+.About__creneau dd {
+  margin: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 0.125rem;
+  font-weight: 500; font-variant-numeric: tabular-nums; text-align: right;
 }
-.About__schedule-slot.is-today .About__schedule-days { color: var(--fg); font-weight: 500; }
-.About__schedule-slot.is-today .About__schedule-days::before {
-  content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 0.5rem; border-radius: 50%;
-  background: var(--ampoule); vertical-align: middle;
+.About__creneau.is-today dt { color: var(--fg); font-weight: 600; }
+.About__creneau.is-today dd { color: var(--accent); font-weight: 600; }
+.About__auj {
+  padding: 0.25rem 0.5rem; border-radius: 999px; background: var(--accent); color: #FFFCEC;
+  font-size: 0.75rem; font-weight: 600; line-height: 1;
 }
-.About__schedule-slot.is-today .About__schedule-hours { color: var(--accent); }
 
-/* atouts : quatre colonnes séparées par des filets */
-.About__features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
-.About__feature { display: flex; flex-direction: column; gap: 1rem; padding: 2rem 1.5rem 0 0; }
-.About__feature + .About__feature { padding-left: 1.5rem; border-left: 1px solid var(--line); }
-.About__feature-icon { width: 24px; height: 24px; color: var(--accent); }
-.About__feature-icon svg { width: 100%; height: 100%; }
-.About__feature-text { display: flex; flex-direction: column; gap: 0.25rem; }
-.About__feature-label { font-size: 1.05rem; font-weight: 500; }
-.About__feature-sub { font-size: 0.9rem; line-height: 1.5; color: var(--muted); }
+.About__atouts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2.5rem; align-content: start; }
+.About__atout { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 1rem; row-gap: 0.25rem; align-items: start; }
+.About__atout-icone {
+  grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent);
+}
+.About__atout-icone svg { width: 22px; height: 22px; }
+.About__atout strong { font-size: 1.0625rem; font-weight: 600; line-height: 1.3; padding-top: 0.125rem; }
+.About__atout span:last-child { font-size: 0.9375rem; line-height: 1.5; color: var(--muted); }
 
 @media (max-width: 899px) {
-  .About__grid { grid-template-columns: 1fr; }
-  .About__features { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
-  .About__feature:nth-child(3) { padding-left: 0; border-left: 0; }
+  .About__header, .About__pratique { grid-template-columns: 1fr; }
+  .About__portes {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); scroll-padding-left: var(--pad);
+  }
+  .About__portes::-webkit-scrollbar { display: none; }
+  .About__portes li { scroll-snap-align: start; }
 }
 @media (max-width: 560px) {
-  .About__features { grid-template-columns: 1fr; }
-  .About__feature + .About__feature { padding-left: 0; border-left: 0; }
+  .About__atouts { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .About__porte img, .About__porte-fleche { transition: none; }
 }

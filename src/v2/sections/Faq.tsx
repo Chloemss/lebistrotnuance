@@ -2,11 +2,11 @@ import { FAQ } from '../data'
 
 export default function Faq() {
   return (
-    <section className="faq" data-ground="sable" aria-labelledby="faq-titre">
+    <section className="faq" id="faq" data-ground="sable" aria-labelledby="faq-titre">
       <div className="faq__grid">
         <header data-reveal>
           <p className="eyebrow">FAQ</p>
-          <h2 id="faq-titre" className="titre">Des <em>questions ?</em></h2>
+          <h2 id="faq-titre" className="titre" data-split>Des <em>questions ?</em></h2>
           <p className="lede">Tout ce que vous voulez savoir avant de pousser la porte.</p>
           <a className="lien" href="#contact">Nous contacter <span aria-hidden="true">→</span></a>
         </header>

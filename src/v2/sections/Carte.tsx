@@ -66,7 +66,7 @@ export default function Carte() {
         <header className="carte__head" data-reveal>
           <div>
             <p className="eyebrow">La carte</p>
-            <h2 id="carte-titre" className="titre">Cuisine maison, <br /><em>produits frais</em></h2>
+            <h2 id="carte-titre" className="titre" data-split>Cuisine maison, <br /><em>produits frais</em></h2>
           </div>
           <p className="carte__lede">
             Une carte courte qui suit les saisons et l’humeur du chef. Comptez 20 à 30 € par personne.

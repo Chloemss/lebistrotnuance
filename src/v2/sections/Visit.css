@@ -6,7 +6,7 @@
 .Visit {
   position: relative;
   overflow: hidden;
-  background: var(--espresso);
+  background: var(--bg);
   color: var(--creme);
   padding: clamp(4.5rem, 9vh, 7.5rem) var(--pad);
 }
@@ -103,7 +103,7 @@
   width: 44px; height: 44px; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
   border-radius: 50%;
-  background: rgba(242, 174, 75, 0.14);
+  background: rgba(221, 229, 182, 0.14);
   color: var(--ampoule);
   transition: background-color 0.35s var(--ease), color 0.35s var(--ease), transform 0.35s var(--ease);
 }
