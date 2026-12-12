@@ -171,7 +171,7 @@ function cadrer(m: L.Map, route: [number, number][] | null, animate = false) {
 /* Petites photos rondes semées autour, comme des souvenirs épinglés */
 const BULLES = [
   { img: 'tartare', x: 12, y: 44 }, { img: 'grill', x: 23, y: 74 }, { img: 'cesar-soleil', x: 31, y: 30 },
-  { img: 'terrasse-jour', x: 71, y: 34 }, { img: 'planche-burrata', x: 81, y: 68 }, { img: 'poulpe', x: 89, y: 30 },
+  { img: 'lounge', x: 71, y: 34 }, { img: 'planche-burrata', x: 81, y: 68 }, { img: 'poulpe', x: 89, y: 30 },
 ]
 
 function MapView({ route }: { route: [number, number][] | null }) {
@@ -233,7 +233,7 @@ function MapView({ route }: { route: [number, number][] | null }) {
         <span className="map-pin" aria-hidden="true"><span /></span>
         <article className="map-card__in" aria-label="Le Bistrot des Nuances">
           <div className="map-card__photo">
-            <img src="/img/terrasse-soir.webp" alt="La terrasse le soir sous les guirlandes" loading="lazy" decoding="async" />
+            <img src="/img/terrasse-voiles.webp" alt="La terrasse sous les voiles, à l’ombre des platanes" loading="lazy" decoding="async" />
             <span className="map-card__tag">Ouvert 7j/7</span>
           </div>
           <p className="map-card__nom">Le Bistrot des Nuances</p>

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import Loader from '../components/Loader'
 import { marquerPret, useAnchorLinks, useGlobalMotion, useGround, useSmoothScroll } from './lib'
 import Nav from './sections/Nav'
+import Ouverture from './sections/Ouverture'
 import Hero from './sections/Hero'
 import Seconde from './sections/Seconde'
 import About from './sections/About'
@@ -36,6 +37,7 @@ export default function App() {
       {!loaded && <Loader onExit={handleLoaderExit} onDone={handleLoaderDone} />}
       <Nav />
       <main id="contenu">
+        <Ouverture />
         <Hero />
         <Seconde />
         <About />

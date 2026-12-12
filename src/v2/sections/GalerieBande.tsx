@@ -8,7 +8,7 @@ const PHOTOS = [
   { src: 'grill', alt: 'Poulpe et magret grillés sur la braise' },
   { src: 'saumon-tresse', alt: 'Saumon tressé rôti' },
   { src: 'cote-boeuf', alt: 'Côte de bœuf sur planche' },
-  { src: 'terrasse-jour', alt: 'La terrasse en journée sous les voiles' },
+  { src: 'terrasse-voiles', alt: 'La terrasse en journée sous les voiles' },
   { src: 'planche-burrata', alt: 'Planche de charcuterie et burrata' },
 ]
 

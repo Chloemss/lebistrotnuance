@@ -11,7 +11,7 @@ import { NOTE } from '../data'
       pendant que le texte de gauche s'écrit mot par mot. */
 const CARTES = [
   { img: 'bistrotier',    r: -7, dy: 5 },
-  { img: 'cesar-soleil',  r: 5,  dy: -4 },
+  { img: 'planche-entrees', r: 5, dy: -4 },
   { img: 'poulpe',        r: -3, dy: 7 },
   { img: 'cote-boeuf',    r: 8,  dy: -6 },
   { img: 'planche-melon', r: -5, dy: 3 },
@@ -105,7 +105,7 @@ export default function Hero() {
   }, [])
 
   return (
-    <section className="hero" ref={root} id="top" data-ground="creme" aria-labelledby="hero-titre">
+    <section className="hero" ref={root} id="accueil" data-ground="creme" aria-labelledby="hero-titre">
       <div className="hero__cards" aria-hidden="true">
         {CARTES.map(c => (
           <span key={c.img} className="hero__card"
@@ -121,7 +121,7 @@ export default function Hero() {
         {/* temps 1 : titre centré au-dessus des cartes */}
         <div className="hero__head">
           <p className="eyebrow hero__fade">Villeneuve-Loubet · Restaurant, bar & lounge</p>
-          <h1 id="hero-titre" className="hero__title">
+          <h2 id="hero-titre" className="hero__title">
             {TITRE_1.map((ligne, l) => (
               <span key={l} className="hero__ligne">
                 {ligne.map((m, i) => (
@@ -134,7 +134,7 @@ export default function Hero() {
                 ))}
               </span>
             ))}
-          </h1>
+          </h2>
         </div>
 
         <div className="hero__foot">

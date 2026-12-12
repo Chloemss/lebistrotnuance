@@ -14,7 +14,7 @@ const MOMENTS = [
     texte: 'Les voiles blanches filtrent la lumière. Salades gourmandes, planches à partager, verre de rosé bien frais.',
     bg: '#E6DCC7', fg: '#1E1A16',
     images: [
-      { src: 'terrasse-jour', alt: 'La terrasse en journée, sous les voiles blanches et les arbres' },
+      { src: 'terrasse-voiles', alt: 'La terrasse en journée, sous les voiles blanches et les arbres' },
       { src: 'cesar-soleil', alt: 'La César du Bistrot servie en terrasse, au soleil' },
     ],
   },
