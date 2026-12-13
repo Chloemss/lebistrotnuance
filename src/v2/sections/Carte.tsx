@@ -61,7 +61,7 @@ export default function Carte() {
   }
 
   return (
-    <section className="carte" id="carte" data-ground="creme" aria-labelledby="carte-titre">
+    <section className="carte" id="carte" data-ground="olive" aria-labelledby="carte-titre">
       <div className="carte__inner">
         <header className="carte__head" data-reveal>
           <div>

@@ -21,7 +21,7 @@ export default function Footer() {
             <span className="ft__k">Le restaurant</span>
             <a href="#carte">La carte</a>
             <a href="#visit">Nous contacter</a>
-            <a href="#a-propos">Horaires</a>
+            <a href="#accueil">Horaires</a>
             <a href="#avis">Avis</a>
           </nav>
           <div className="ft__col">

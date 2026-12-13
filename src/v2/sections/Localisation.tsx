@@ -272,7 +272,7 @@ export default function Localisation() {
   const [route, setRoute] = useState<[number, number][] | null>(null)
 
   return (
-    <section className="locb" id="localisation" data-ground="creme" aria-labelledby="loc-titre">
+    <section className="locb" id="localisation" data-ground="sable" aria-labelledby="loc-titre">
       <header className="locb__head" data-reveal>
         <p className="eyebrow">Où nous trouver</p>
         <h2 id="loc-titre" className="titre titre--loc" data-split>Au cœur de <em className="nowrap">Villeneuve-Loubet</em></h2>

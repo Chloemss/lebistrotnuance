@@ -31,9 +31,9 @@ export default function Ouverture() {
   return (
     <section className="ouv" ref={root} id="top" data-ground="espresso" aria-labelledby="ouv-titre">
       <div className="ouv__fond">
-        <img className="ouv__img" src="/img/terrasse-hero.webp"
-             alt="La terrasse du Bistrot des Nuances sous les voiles blanches, à l’ombre des platanes"
-             width="1980" height="1480" decoding="async" {...{ fetchpriority: 'high' }} />
+        <img className="ouv__img" src="/img/cocktails-hero.webp"
+             alt="Quatre cocktails levés pour trinquer, au soleil"
+             width="2000" height="2000" decoding="async" {...{ fetchpriority: 'high' }} />
       </div>
 
       <div className="ouv__bas">

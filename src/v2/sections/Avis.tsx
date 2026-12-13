@@ -53,7 +53,6 @@ export default function Avis() {
         const k = 1 - Math.min(1, Math.abs(gauche + x + centres[i] - mid) / (vw * 0.5))
         const s = cartes[i].style
         s.setProperty('scale', (0.86 + k * 0.14).toFixed(4))
-        s.setProperty('opacity', (0.45 + k * 0.55).toFixed(3))
         const f = k > 0.8
         if (f !== focus[i]) { focus[i] = f; cartes[i].classList.toggle('is-focus', f) }
       }

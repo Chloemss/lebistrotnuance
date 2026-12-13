@@ -1,6 +1,7 @@
 import { Fragment, useLayoutEffect, useRef } from 'react'
 import type { CSSProperties } from 'react'
-import { gsap, prefersReducedMotion, quandPret, ScrollTrigger } from '../lib'
+import { gsap, prefersReducedMotion, quandPret, ScrollTrigger, useStatut } from '../lib'
+import { HORAIRES_AFFICHAGE } from '../data'
 
 /* Scène des cartes, reprise de la vidéo (0 → 10 s) :
    1. une pile de cartes arrive, le titre centré apparaît mot par mot (flou → net) ;
@@ -28,6 +29,8 @@ const PAS_RANGEE = 58
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null)
+  const statut = useStatut()
+  const aujourdhui = statut.jour
 
   useLayoutEffect(() => {
     if (prefersReducedMotion()) return
@@ -69,9 +72,10 @@ export default function Hero() {
         const large = c.conditions?.large
         const vw = () => window.innerWidth
         const vh = () => window.innerHeight
-        // cascade : chaque carte un cran plus à droite et plus bas, la dernière déborde
-        const cx = (i: number) => (large ? 0.15 + i * 0.09 : -0.12 + i * 0.16) * vw()
-        const cy = (i: number) => (large ? -0.04 + i * 0.075 : 0.09 + i * 0.06) * vh()
+        // grand écran : cascade à droite, chaque carte un cran plus bas.
+        // mobile : petite rangée en éventail au pied de l'écran, sous les horaires
+        const cx = (i: number) => (large ? 0.15 + i * 0.09 : -0.34 + i * 0.17) * vw()
+        const cy = (i: number) => large ? (-0.04 + i * 0.075) * vh() : vh() / 2 - 56 - Math.abs(i - 2) * 6
 
         const tl = gsap.timeline({
           defaults: { ease: 'power2.inOut' },
@@ -94,7 +98,7 @@ export default function Hero() {
             },
             { xPercent: -50, yPercent: -50, rotation: 0, duration: 1, immediateRender: false }, 0.2)
         // 3. la pile glisse et se déploie en cascade, le texte de gauche s'écrit
-          .to(cartes, { x: cx, y: cy, scale: large ? 1.15 : 0.9, duration: 1.4, stagger: 0.06, ease: 'power3.inOut' }, 1.2)
+          .to(cartes, { x: cx, y: cy, scale: large ? 1.15 : 0.62, rotation: (i: number) => large ? 0 : (i - 2) * 4, duration: 1.4, stagger: 0.06, ease: 'power3.inOut' }, 1.2)
           .to('.hero__scene2', { autoAlpha: 1, duration: 0.2 }, 1.2)
           .to('.hero__w2', { opacity: 1, filter: 'blur(0px)', duration: 0.5, stagger: 0.06, ease: 'none' }, 1.3)
           .from('.hero__fade2', { y: 24, opacity: 0, duration: 0.5, stagger: 0.1 }, 2)
@@ -157,6 +161,31 @@ export default function Hero() {
           <div className="hero__actions2 hero__fade2">
             <a href="#carte" className="btn">Voir la carte</a>
             <a href="#a-propos" className="btn btn--ghost">En savoir plus</a>
+          </div>
+          <div className="hero__horaires hero__fade2">
+            <h3 className="sr-only">Horaires d’ouverture</h3>
+            {/* aujourd'hui en grand, avec l'état en direct */}
+            <p className="hero__auj">
+              <span className={`hero__statut${statut.ouvert ? ' is-ouvert' : ''}`}>
+                <span className="hero__statut-point" aria-hidden="true" />{statut.texte}
+              </span>
+              <span className="hero__auj-heures">
+                {(HORAIRES_AFFICHAGE.find(h => h.idx.includes(aujourdhui))?.services ?? []).map(sv => <span key={sv}>{sv}</span>)}
+              </span>
+            </p>
+            {/* la semaine, en petit : jours, journée, soir alignés */}
+            <dl className="hero__jours">
+              {HORAIRES_AFFICHAGE.map(h => {
+                const auj = h.idx.includes(aujourdhui)
+                return (
+                  <div key={h.jours} className={`hero__jour${auj ? ' is-today' : ''}`} aria-current={auj ? 'date' : undefined}>
+                    <dt>{h.jours.replace(' — ', ' – ')}</dt>
+                    <dd>{h.services[0]}</dd>
+                    <dd>{h.services[1] ?? ''}</dd>
+                  </div>
+                )
+              })}
+            </dl>
           </div>
         </div>
       </div>
