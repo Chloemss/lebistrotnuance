@@ -1,0 +1,62 @@
+/* ════════════════════════════════════════════
+   LOADER — le logo s'écrit, puis le rideau se lève
+   Uniquement transform et opacité : animé par la carte graphique.
+════════════════════════════════════════════ */
+.Loader {
+  position: fixed; inset: 0; z-index: 9999;
+  display: grid; place-items: center;
+  background: #FFFFFF;
+  transition: transform 0.95s cubic-bezier(0.77, 0, 0.18, 1);
+  will-change: transform;
+}
+.Loader.is-sortie { transform: translateY(-100%); pointer-events: none; }
+
+.Loader__inner {
+  display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+  transition: transform 0.95s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.5s ease;
+}
+/* le contenu monte un peu moins vite que le rideau : léger effet de profondeur */
+.Loader.is-sortie .Loader__inner { transform: translateY(40%); opacity: 0; }
+
+.Loader__logo-wrap { position: relative; overflow: hidden; }
+.Loader__logo { display: block; width: clamp(240px, 42vw, 520px); height: auto; }
+
+/* un voile blanc se retire de gauche à droite : le logo s'écrit */
+.Loader__voile {
+  position: absolute; inset: 0; background: #FFFFFF;
+  transform-origin: 100% 50%;
+  animation: loader-voile 1.45s cubic-bezier(0.65, 0, 0.35, 1) 0.15s both;
+}
+@keyframes loader-voile { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+/* la plume : un trait fin qui précède l'écriture */
+.Loader__plume {
+  position: absolute; inset: 0;
+  animation: loader-plume 1.45s cubic-bezier(0.65, 0, 0.35, 1) 0.15s both;
+}
+.Loader__plume::before {
+  content: ''; position: absolute; top: 8%; bottom: 8%; left: 0; width: 2px;
+  background: linear-gradient(180deg, transparent, rgba(52, 32, 26, 0.75), transparent);
+}
+@keyframes loader-plume {
+  from { transform: translateX(0); opacity: 1; }
+  94% { opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+
+.Loader__tagline {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.8125rem; font-weight: 500;
+  letter-spacing: 0.32em; text-transform: uppercase;
+  color: #7A5A4C;
+  animation: loader-tagline 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.1s both;
+}
+@keyframes loader-tagline { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .Loader, .Loader__inner { transition: opacity 0.3s ease; }
+  .Loader.is-sortie { transform: none; opacity: 0; }
+  .Loader__voile, .Loader__plume { display: none; }
+  .Loader__tagline { animation: none; }
+}

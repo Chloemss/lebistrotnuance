@@ -12,6 +12,13 @@ ScrollTrigger.config({ ignoreMobileResize: true })
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+/* Lissage des scènes liées au défilement.
+   Souris / pavé : Lenis lisse déjà le défilement, la scène le suit exactement (true) ;
+   un second lissage par-dessus donnerait une impression de retard, « pas fluide ».
+   Écran tactile : défilement natif, un léger lissage (0,5 s) absorbe les à-coups. */
+export const SCRUB: true | number =
+  typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches ? 0.5 : true
+
 /* ── Heure de Villeneuve-Loubet, quel que soit le fuseau du visiteur ── */
 function parisNow() {
   const parts = new Intl.DateTimeFormat('en-GB', {
@@ -103,7 +110,8 @@ export function useSmoothScroll() {
   useEffect(() => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
     if (prefersReducedMotion()) return
-    lenis = new Lenis({ lerp: 0.08, wheelMultiplier: 1, touchMultiplier: 1.2, smoothWheel: true })
+    // lerp 0,1 : doux mais réactif (0,08 laissait la page « flotter » après la molette)
+    lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, touchMultiplier: 1.2, smoothWheel: true, autoRaf: false })
     if (!pret) lenis.stop()
     lenis.on('scroll', ScrollTrigger.update)
     const tick = (t: number) => lenis?.raf(t * 1000)
@@ -194,34 +202,63 @@ export function useGlobalMotion() {
     window.addEventListener('load', refresh)
     document.fonts?.ready.then(refresh)
 
-    let triggers: ScrollTrigger[] = []
+    let ctx: gsap.Context | null = null
+    let mm: gsap.MatchMedia | null = null
     let decoupes: SplitText[] = []
     if (prefersReducedMotion()) html.classList.remove('has-motion')
     else {
       html.classList.add('has-motion')
-      triggers = ScrollTrigger.batch('[data-reveal]', {
-        start: 'top 90%',
-        once: true,
-        onEnter: els => els.forEach((el, i) => {
-          (el as HTMLElement).style.setProperty('--i', String(i))
-          el.classList.add('is-in')
-        }),
+      ctx = gsap.context(() => {
+        // parallaxe d'une image dans son cadre : elle glisse de -v % à +v % pendant sa traversée de l'écran
+        // (l'image est agrandie en CSS, [data-parallax] { --s-fin }, pour ne jamais découvrir le bord).
+        // On anime une variable (--py) lue par la propriété CSS translate : GSAP ne touche pas
+        // à transform/scale, et le léger zoom arrière de l'apparition reste libre.
+        gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach(el => {
+          const v = parseFloat(el.dataset.parallax || '6')
+          gsap.fromTo(el, { '--py': `${-v}%` }, {
+            '--py': `${v}%`, ease: 'none',
+            scrollTrigger: { trigger: el.parentElement ?? el, start: 'top bottom', end: 'bottom top', scrub: SCRUB },
+          })
+        })
+
+        ScrollTrigger.batch('[data-reveal]', {
+          start: 'top 90%',
+          once: true,
+          onEnter: els => els.forEach((el, i) => {
+            (el as HTMLElement).style.setProperty('--i', String(i))
+            el.classList.add('is-in')
+          }),
+        })
+
+        // titres [data-split] : chaque ligne monte depuis son propre cache ;
+        // redécoupés si la largeur change ou quand les polices arrivent
+        decoupes = gsap.utils.toArray<HTMLElement>('[data-split]').map(el => SplitText.create(el, {
+          type: 'lines', mask: 'lines', linesClass: 'ligne', autoSplit: true,
+          onSplit: self => gsap.from(self.lines, {
+            yPercent: 120, duration: 1.3, ease: 'expo.out', stagger: 0.1,
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+          }),
+        }))
       })
-      // titres [data-split] : chaque ligne monte depuis son propre cache ;
-      // redécoupés si la largeur change ou quand les polices arrivent
-      decoupes = gsap.utils.toArray<HTMLElement>('[data-split]').map(el => SplitText.create(el, {
-        type: 'lines', mask: 'lines', linesClass: 'ligne', autoSplit: true,
-        onSplit: self => gsap.from(self.lines, {
-          yPercent: 125, duration: 1.2, ease: 'expo.out', stagger: 0.09,
-          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-        }),
-      }))
+
+      // profondeur : des calques qui glissent à des vitesses différentes (grand écran seulement)
+      mm = gsap.matchMedia()
+      mm.add('(min-width: 900px)', () => {
+        gsap.utils.toArray<HTMLElement>('[data-profondeur]').forEach(el => {
+          const v = parseFloat(el.dataset.profondeur || '1')
+          gsap.fromTo(el, { y: () => v * window.innerHeight * 0.09 }, {
+            y: () => -v * window.innerHeight * 0.09, ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: SCRUB, invalidateOnRefresh: true },
+          })
+        })
+      })
     }
     return () => {
       actif = false
       window.removeEventListener('load', refresh)
-      triggers.forEach(t => t.kill())
       decoupes.forEach(d => d.revert())
+      ctx?.revert()
+      mm?.revert()
     }
   }, [])
 }

@@ -6,7 +6,7 @@ export default function Faq() {
       <div className="faq__grid">
         <header data-reveal>
           <p className="eyebrow">FAQ</p>
-          <h2 id="faq-titre" className="titre" data-split>Des <em>questions ?</em></h2>
+          <h2 id="faq-titre" className="titre" data-split>Des <em>questions ?</em></h2>
           <p className="lede">Tout ce que vous voulez savoir avant de pousser la porte.</p>
           <a className="lien" href="#contact">Nous contacter <span aria-hidden="true">→</span></a>
         </header>

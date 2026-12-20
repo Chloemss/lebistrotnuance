@@ -2,17 +2,19 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent } from 'react'
 import { CARTE } from '../data'
 import { gsap, prefersReducedMotion } from '../lib'
+import { Img } from '../photos'
+import type { Photo } from '../photos'
 
 /* La carte, dans le langage du site (fond blanc, titres Bricolage, accent terracotta) :
    1. un éventail de photos, comme l'ouverture du hero : la pile arrive puis s'ouvre en rangée ;
    2. la carte complète, compacte : la liste des catégories à gauche (onglets verticaux),
       les plats de la catégorie choisie à droite, en fondu. */
-const EVENTAIL = [
-  { img: 'tartare',       r: -7, dy: 5 },
-  { img: 'cesar-soleil',  r: 5,  dy: -4 },
-  { img: 'saumon-tresse', r: -3, dy: 7 },
-  { img: 'cordon-bleu',   r: 8,  dy: -6 },
-  { img: 'grillades',     r: -5, dy: 3 },
+const EVENTAIL: { img: Photo; r: number; dy: number }[] = [
+  { img: 'tartare-p', r: -7, dy: 5 },
+  { img: 'cesar-p',   r: 5,  dy: -4 },
+  { img: 'saumon-p',  r: -3, dy: 7 },
+  { img: 'poulpe-p',  r: 8,  dy: -6 },
+  { img: 'cordon-p',  r: -5, dy: 3 },
 ]
 /* écart entre les cartes de la rangée (en % de leur largeur), comme dans le hero */
 const PAS = 58
@@ -69,14 +71,15 @@ export default function Carte() {
             <h2 id="carte-titre" className="titre" data-split>Cuisine maison, <br /><em>produits frais</em></h2>
           </div>
           <p className="carte__lede">
-            Une carte courte qui suit les saisons et l’humeur du chef. Comptez 20 à 30 € par personne.
+            Des produits frais, du fait maison et une cuisine généreuse.
           </p>
         </header>
 
         <div className="carte__eventail" ref={eventail} aria-hidden="true">
           {EVENTAIL.map(c => (
-            <span key={c.img} className="hero__card carte__card"
-                  style={{ '--img': `url('/img/${c.img}.webp')` } as CSSProperties} />
+            <span key={c.img} className="hero__card carte__card">
+              <Img p={c.img} sizes="(min-width: 900px) 240px, 120px" />
+            </span>
           ))}
           <span className="hero__pop carte__pop" style={{ '--k': -1 } as CSSProperties}>fait maison</span>
           <span className="hero__pop carte__pop" style={{ '--k': 1 } as CSSProperties}>produits frais</span>

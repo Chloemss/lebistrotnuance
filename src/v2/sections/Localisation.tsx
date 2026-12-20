@@ -1,9 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import type React from 'react'
-import L from 'leaflet'
-import 'leaflet/dist/leaflet.css'
+import type { LayerGroup, Map as LMap } from 'leaflet'
 import { CONTACT, NOTE } from '../data'
 import { useStatut } from '../lib'
+import { Img } from '../photos'
+import type { Photo } from '../photos'
+
+/* Leaflet (≈ 150 Ko) n'est chargé qu'à l'approche de la carte : le site démarre plus vite */
+type Leaflet = typeof import('leaflet')
+let leaflet: Promise<Leaflet> | null = null
+function chargerLeaflet() {
+  leaflet ??= Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')])
+    .then(([mod]) => (mod as unknown as { default?: Leaflet }).default ?? mod)
+  return leaflet
+}
 
 
 /* Coordonnées du lieu (1 Avenue de la Libération) */
@@ -107,7 +117,7 @@ function Itineraire({ onRoute }: { onRoute: (c: [number, number][] | null) => vo
   return (
     <div className="loc__route-box" data-reveal>
       <form className="loc__form" onSubmit={calcule} role="search">
-        <label htmlFor="loc-from" className="loc__k">D’où venez-vous ?</label>
+        <label htmlFor="loc-from" className="loc__k">D’où venez-vous ?</label>
         <div className="loc__field">
           <input
             id="loc-from" type="text" autoComplete="off" placeholder="Votre adresse de départ"
@@ -159,7 +169,7 @@ function Itineraire({ onRoute }: { onRoute: (c: [number, number][] | null) => vo
 }
 
 /* Carte interactive (OpenStreetMap, fond clair) : zoom, dézoom, cadrage sur le trajet */
-function cadrer(m: L.Map, route: [number, number][] | null, animate = false) {
+function cadrer(L: Leaflet, m: LMap, route: [number, number][] | null, animate = false) {
   if (route && route.length > 1) {
     m.fitBounds(L.polyline(route).getBounds(), { paddingTopLeft: [96, 150], paddingBottomRight: [140, 110], maxZoom: 16, animate })
   } else {
@@ -170,20 +180,35 @@ function cadrer(m: L.Map, route: [number, number][] | null, animate = false) {
 }
 
 /* Petites photos rondes semées autour, comme des souvenirs épinglés */
-const BULLES = [
-  { img: 'tartare', x: 12, y: 44 }, { img: 'grill', x: 23, y: 74 }, { img: 'cesar-soleil', x: 31, y: 30 },
-  { img: 'lounge', x: 71, y: 34 }, { img: 'planche-burrata', x: 81, y: 68 }, { img: 'poulpe', x: 89, y: 30 },
+const BULLES: { img: Photo; x: number; y: number }[] = [
+  { img: 'tartare-p', x: 12, y: 44 }, { img: 'grill-l', x: 23, y: 74 }, { img: 'cesar-p', x: 31, y: 30 },
+  { img: 'lounge-p', x: 71, y: 34 }, { img: 'burrata-s', x: 81, y: 68 }, { img: 'poulpe-p', x: 89, y: 30 },
 ]
 
 function MapView({ route }: { route: [number, number][] | null }) {
   const statut = useStatut()
   const el = useRef<HTMLDivElement>(null)
-  const map = useRef<L.Map>()
-  const layer = useRef<L.LayerGroup>()
+  const map = useRef<LMap>()
+  const layer = useRef<LayerGroup>()
   const lieu = useRef<HTMLDivElement>(null)
+  const [L, setL] = useState<Leaflet | null>(null)
+
+  // chargement de Leaflet quand la carte arrive à moins d'un écran et demi
+  useEffect(() => {
+    const cible = el.current
+    if (!cible) return
+    let vivant = true
+    const io = new IntersectionObserver(entrees => {
+      if (!entrees.some(e => e.isIntersecting)) return
+      io.disconnect()
+      chargerLeaflet().then(l => { if (vivant) setL(() => l) })
+    }, { rootMargin: '150% 0px' })
+    io.observe(cible)
+    return () => { vivant = false; io.disconnect() }
+  }, [])
 
   useEffect(() => {
-    if (!el.current || map.current) return
+    if (!L || !el.current || map.current) return
     const m = L.map(el.current, { zoomControl: false, scrollWheelZoom: false, attributionControl: false })
       .setView([DEST.lat, DEST.lon], 15)
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
@@ -203,29 +228,29 @@ function MapView({ route }: { route: [number, number][] | null }) {
     const raf = requestAnimationFrame(placer)
     layer.current = L.layerGroup().addTo(m)
     map.current = m
-    cadrer(m, null)
+    cadrer(L, m, null)
     m.on('focus', () => m.scrollWheelZoom.enable())
     m.on('blur', () => m.scrollWheelZoom.disable())
     return () => { cancelAnimationFrame(raf); m.off(); m.remove(); map.current = undefined }
-  }, [])
+  }, [L])
 
   // tracé + cadrage automatique sur tout le trajet
   useEffect(() => {
     const m = map.current, g = layer.current
-    if (!m || !g) return
+    if (!L || !m || !g) return
     g.clearLayers()
-    if (!route || route.length < 2) { cadrer(m, null); return }
-    const line = L.polyline(route, { color: '#31511B', weight: 5, opacity: 0.92, lineCap: 'round', lineJoin: 'round' })
-    const start = L.circleMarker(route[0], { radius: 7, color: '#262614', weight: 3, fillColor: '#FFFFFF', fillOpacity: 1 })
+    if (!route || route.length < 2) { cadrer(L, m, null); return }
+    const line = L.polyline(route, { color: '#B4492A', weight: 5, opacity: 0.92, lineCap: 'round', lineJoin: 'round' })
+    const start = L.circleMarker(route[0], { radius: 7, color: '#34201A', weight: 3, fillColor: '#FFFFFF', fillOpacity: 1 })
     g.addLayer(line).addLayer(start)
-    cadrer(m, route, true)
-  }, [route])
+    cadrer(L, m, route, true)
+  }, [L, route])
 
   const zoom = (d: number) => map.current?.setZoom((map.current.getZoom() ?? 15) + d)
   const voirTout = () => {
     const m = map.current
-    if (!m) return
-    cadrer(m, route, true)
+    if (!L || !m) return
+    cadrer(L, m, route, true)
   }
 
   return (
@@ -235,7 +260,7 @@ function MapView({ route }: { route: [number, number][] | null }) {
         <span className="map-pin" aria-hidden="true"><span /></span>
         <article className="map-card__in" aria-label="Le Bistrot des Nuances">
           <div className="map-card__photo">
-            <img src="/img/terrasse-voiles.webp" alt="La terrasse sous les voiles, à l’ombre des platanes" loading="lazy" decoding="async" />
+            <Img p="terrasse-l" alt="La terrasse sous les voiles, à l’ombre des platanes" sizes="272px" />
             <span className="map-card__tag">Ouvert 7j/7</span>
           </div>
           <p className="map-card__nom">Le Bistrot des Nuances</p>
@@ -252,7 +277,7 @@ function MapView({ route }: { route: [number, number][] | null }) {
       <div className="locb__bulles" aria-hidden="true">
         {BULLES.map((b, i) => (
           <span key={b.img} className="locb__bulle" style={{ left: `${b.x}%`, top: `${b.y}%`, animationDelay: `${i * -1.3}s` }}>
-            <img src={`/img/${b.img}.webp`} alt="" loading="lazy" decoding="async" />
+            <Img p={b.img} sizes="62px" />
           </span>
         ))}
       </div>
@@ -274,10 +299,10 @@ export default function Localisation() {
   return (
     <section className="locb" id="localisation" data-ground="sable" aria-labelledby="loc-titre">
       <header className="locb__head" data-reveal>
-        <p className="eyebrow">Où nous trouver</p>
-        <h2 id="loc-titre" className="titre titre--loc" data-split>Au cœur de <em className="nowrap">Villeneuve-Loubet</em></h2>
+        <p className="eyebrow">Venir jusqu’à nous</p>
+        <h2 id="loc-titre" className="titre titre--loc" data-split>Votre trajet, <em className="nowrap">en direct</em></h2>
         <p className="locb__lede">
-          {CONTACT.adresse}, {CONTACT.ville}. Indiquez votre point de départ, on calcule le trajet en temps réel.
+          {CONTACT.adresse}, {CONTACT.ville}. Indiquez votre point de départ : le temps de trajet s’affiche et la carte le trace.
         </p>
       </header>
 

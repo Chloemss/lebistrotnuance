@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import Loader from '../components/Loader'
+import Loader from './Loader'
 import { marquerPret, useAnchorLinks, useGlobalMotion, useGround, useSmoothScroll } from './lib'
 import Nav from './sections/Nav'
 import Ouverture from './sections/Ouverture'
@@ -18,8 +18,8 @@ import './site.css'
 
 /* Parcours : l'ouverture, le lieu, une journée au bistrot (du jour à la nuit),
    l'esprit du lieu, la carte, les images, la parole des clients, puis le pratique
-   (accès, questions, réservation). Chaque section porte sa « nuance » de fond
-   (data-ground) ; la page glisse de l'une à l'autre au défilement. */
+   (accès, questions, réservation). Chaque section peint sa « nuance » de fond
+   (data-ground) ; seule la navigation change de teinte au défilement. */
 export default function App() {
   const [loaded, setLoaded] = useState(false)
 

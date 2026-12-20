@@ -1,18 +1,21 @@
 import { useLayoutEffect, useRef } from 'react'
-import { gsap } from '../lib'
+import { gsap, SCRUB } from '../lib'
+import { Img } from '../photos'
+import type { Photo } from '../photos'
 
-/* Galerie « à la Apple » : la terrasse s'ouvre en plein écran, puis recule au défilement
-   jusqu'à la case centrale d'une grille ; les autres photos arrivent des bords pour la compléter. */
-const PHOTOS = [
-  { src: 'cesar-soleil', alt: 'La César du Bistrot en terrasse' },
-  { src: 'tartare', alt: 'Tartare de bœuf au couteau' },
-  { src: 'poulpe', alt: 'Fricassée de poulpes à la provençale' },
-  { src: 'grill', alt: 'Poulpe et magret grillés sur la braise' },
-  { src: 'terrasse-soir', alt: 'La terrasse le soir sous les guirlandes' },
-  { src: 'bistrotier', alt: 'Le Bistrotier, burger de bœuf et frites' },
-  { src: 'saumon-tresse', alt: 'Saumon tressé rôti' },
-  { src: 'cote-boeuf', alt: 'Côte de bœuf sur planche' },
-  { src: 'terrasse-voiles', alt: 'La terrasse en journée sous les voiles' },
+/* Galerie : les cocktails s'ouvrent en plein écran, puis reculent au défilement jusqu'à la case
+   centrale d'une grille ; les autres photos arrivent des bords pour la compléter.
+   Toutes les cases sont en paysage : chaque photo y est servie dans son cadrage paysage. */
+const PHOTOS: { src: Photo; alt: string }[] = [
+  { src: 'grill-l', alt: 'Poulpe et magret saisis sur la braise' },
+  { src: 'cote-l', alt: 'Côte de bœuf sur planche, beurre maître d’hôtel' },
+  { src: 'burrata-l', alt: 'Assiette de jambon cru, burrata et œufs' },
+  { src: 'burger-l', alt: 'Le Bistrotier, burger de bœuf et frites' },
+  { src: 'cocktails-l', alt: 'Cocktails maison trinqués en terrasse' },
+  { src: 'grillades-l', alt: 'Saumon et poisson grillés, salade et gratin' },
+  { src: 'soir-l', alt: 'La terrasse le soir sous les guirlandes' },
+  { src: 'terrasse-l', alt: 'La terrasse en journée sous les voiles' },
+  { src: 'lounge-l', alt: 'Le lounge et ses canapés à l’ombre' },
 ]
 const CENTRE = 4
 
@@ -42,15 +45,15 @@ export default function Galerie() {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: root.current, start: 'top top', end: () => `+=${window.innerHeight * 1.9}`,
-          pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
+          pin: true, scrub: SCRUB, anticipatePin: 1, invalidateOnRefresh: true,
         },
       })
       // 1. la photo du centre recule depuis le plein écran
       tl.fromTo(centre, {
         x: () => stage.clientWidth / 2 - milieu(centre).x,
         y: () => stage.clientHeight / 2 - milieu(centre).y,
-        scale: plein, borderRadius: 0,
-      }, { x: 0, y: 0, scale: 1, borderRadius: 18, ease: 'power2.inOut', duration: 1 }, 0)
+        scale: plein,
+      }, { x: 0, y: 0, scale: 1, ease: 'power2.inOut', duration: 1 }, 0)
         .fromTo('.gal__shade', { opacity: 1 }, { opacity: 0, ease: 'none', duration: 0.6 }, 0)
         .fromTo('.gal__intro', { opacity: 1, y: 0 }, { opacity: 0, y: -40, ease: 'power1.in', duration: 0.35 }, 0)
       // 2. les autres arrivent des bords et prennent leur place
@@ -67,10 +70,8 @@ export default function Galerie() {
         <div className="gal__grid">
           {PHOTOS.map((p, i) => (
             <figure key={p.src} className={`gal__tile${i === CENTRE ? ' gal__tile--centre' : ''}`}>
-              <picture>
-                <source srcSet={`/img/${p.src}.webp`} type="image/webp" />
-                <img src={`/img/${p.src}.jpg`} alt={p.alt} loading={i === CENTRE ? 'eager' : 'lazy'} decoding="async" />
-              </picture>
+              <Img p={p.src} alt={p.alt} sizes={i === CENTRE ? '100vw' : '(min-width: 900px) 34vw, 40vw'}
+                   loading={i === CENTRE ? 'eager' : 'lazy'} />
               {i === CENTRE && <span className="gal__shade" aria-hidden="true" />}
             </figure>
           ))}

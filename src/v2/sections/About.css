@@ -1,22 +1,33 @@
-/* ══════════════════ À PROPOS — texte à gauche, une photo encadrée à droite ══════════════════ */
+/* ══════════════════ À PROPOS — le texte à gauche, trois photos en profondeur à droite ══════════════════ */
 .About { padding: var(--section-y) var(--pad); }
 .About__content {
-  max-width: 68rem; margin: 0 auto;
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: clamp(3rem, 8vw, 7rem); align-items: center;
+  max-width: 72rem; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: clamp(3rem, 8vw, 7rem); align-items: center;
 }
 .About__texte { max-width: 32rem; }
-.About__desc { margin: 1.5rem 0 2rem; font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); line-height: 1.65; color: var(--muted); }
+.About__desc { margin: 1.5rem 0 2.25rem; font-size: var(--fs-lg); line-height: 1.65; color: var(--muted); }
 
-/* la photo : un filet fin décalé derrière, comme un tirage posé sur la page */
-.About__photo { position: relative; margin: 0; aspect-ratio: 4 / 5; }
-.About__photo::before {
-  content: ''; position: absolute; inset: 0; translate: 14px 14px;
-  border: 1px solid var(--accent); border-radius: 4px; pointer-events: none;
-}
-.About__tirage { --radius: 4px; position: relative; height: 100%; border-radius: 4px; overflow: hidden; }
+/* trois photos décalées en cascade ; au défilement, chacune glisse à sa vitesse (profondeur) */
+.About__collage { position: relative; padding-bottom: 100%; }
+.About__photo { margin: 0; position: absolute; will-change: transform; }
+.About__tirage { height: 100%; border-radius: var(--radius); box-shadow: var(--shadow); }
 .About__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* variante diagonale : la portrait en haut à droite, le lounge large au milieu à gauche qui la chevauche,
+   la devanture plus petite en bas à droite sous le lounge */
+.About__photo--1 { width: 70%; aspect-ratio: 4 / 3; left: 0; top: 36%; z-index: 3; }
+.About__photo--2 { width: 46%; aspect-ratio: 4 / 5; right: 0; top: 0; z-index: 2; }
+/* format natif de la devanture (2400 × 1108) : l'enseigne est entière, rien n'est rogné */
+.About__photo--3 { width: 60%; aspect-ratio: 2400 / 1108; right: 3%; top: 70%; z-index: 4; }
+/* filet blanc autour des photos posées sur la première : elles se détachent comme des tirages */
+.About__photo--2 .About__tirage, .About__photo--3 .About__tirage { outline: 6px solid var(--bg); }
 
 @media (max-width: 899px) {
   .About__content { grid-template-columns: 1fr; gap: 3rem; }
-  .About__photo { max-width: 24rem; width: calc(100% - 14px); }
+  .About__collage { padding-bottom: 0; display: grid; gap: 1rem; }
+  .About__photo { position: relative; width: 100%; }
+  .About__photo--1 { aspect-ratio: 4 / 3; right: auto; top: auto; }
+  .About__photo--2, .About__photo--3 { left: auto; right: auto; top: auto; }
+  .About__photo--2 { width: 70%; margin-left: auto; }
+  .About__photo--3 { width: 88%; }
+  .About__photo--2 .About__tirage, .About__photo--3 .About__tirage { outline: 0; }
 }

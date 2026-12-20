@@ -47,7 +47,7 @@ export const AVIS = [
   },
   {
     nom: 'Alexandra H.', quand: 'il y a 4 mois',
-    texte: "Je recommande vraiment ce restaurant ! Depuis son ouverture, j’ai eu l’occasion d’y retourner plusieurs fois et c’est toujours un plaisir. On est toujours super bien accueillis, les plats sont généreux, délicieux et très frais. […]",
+    texte: "Je recommande vraiment ce restaurant ! Depuis son ouverture, j’ai eu l’occasion d’y retourner plusieurs fois et c’est toujours un plaisir. On est toujours super bien accueillis, les plats sont généreux, délicieux et très frais. […]",
   },
   {
     nom: 'Juliette', quand: 'il y a un mois',
@@ -148,10 +148,10 @@ export const CARTE: Categorie[] = [
 ]
 
 export const FAQ = [
-  { q: "Faut-il réserver pour venir ?", a: "Nous accueillons les clients avec ou sans réservation. Pour les tables de plus de 6 personnes et les périodes de forte affluence, nous vous conseillons toutefois de réserver." },
-  { q: "Peut-on privatiser le lieu pour un événement ?", a: "Absolument. Le Bistrot des Nuances se privatise entièrement pour vos anniversaires, afterworks et événements d'entreprise. Contactez-nous pour un devis personnalisé." },
-  { q: "Y a-t-il un parking à proximité ?", a: "Plusieurs parkings gratuits sont accessibles à moins de 5 minutes à pied : Parking des Bugadières et Parking Place de Gaulle." },
-  { q: "Les enfants sont-ils les bienvenus ?", a: "Le Bistrot des Nuances est un lieu familial et convivial. Nous accueillons les familles avec plaisir, surtout en journée et en début de soirée." },
-  { q: "Proposez-vous des options végétariennes ?", a: "Oui, notre carte propose plusieurs plats végétariens." },
-  { q: "Quels modes de paiement acceptez-vous ?", a: "Espèces, cartes bancaires (Visa, Mastercard) et tickets restaurant." },
+  { q: "Faut-il réserver pour venir ?", a: "Nous accueillons les clients avec ou sans réservation. Pour les tables de plus de 6 personnes et les périodes de forte affluence, nous vous conseillons toutefois de réserver." },
+  { q: "Peut-on privatiser le lieu pour un événement ?", a: "Absolument. Le Bistrot des Nuances se privatise entièrement pour vos anniversaires, afterworks et événements d'entreprise. Contactez-nous pour un devis personnalisé." },
+  { q: "Y a-t-il un parking à proximité ?", a: "Plusieurs parkings gratuits sont accessibles à moins de 5 minutes à pied : Parking des Bugadières et Parking Place de Gaulle." },
+  { q: "Les enfants sont-ils les bienvenus ?", a: "Le Bistrot des Nuances est un lieu familial et convivial. Nous accueillons les familles avec plaisir, surtout en journée et en début de soirée." },
+  { q: "Proposez-vous des options végétariennes ?", a: "Oui, notre carte propose plusieurs plats végétariens." },
+  { q: "Quels modes de paiement acceptez-vous ?", a: "Espèces, cartes bancaires (Visa, Mastercard) et tickets restaurant." },
 ]

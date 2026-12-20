@@ -1,6 +1,9 @@
 import './About.css'
+import { Img } from '../photos'
 
-/* À propos : le texte à gauche, une seule photo encadrée d'un filet à droite */
+/* À propos : le texte à gauche ; à droite trois photos posées en cascade.
+   Au défilement, chaque image glisse dans son cadre (data-parallax) et les deux petites
+   avancent plus vite que la grande (data-profondeur) : un effet de profondeur. */
 export default function About() {
   return (
     <section className="About" id="a-propos" data-ground="sable" aria-labelledby="about-titre">
@@ -15,12 +18,24 @@ export default function About() {
           <a href="#carte" className="btn">Voir la carte</a>
         </div>
 
-        <figure className="About__photo">
-          <div className="About__tirage" data-reveal="media">
-            <img src="/img/terrasse-voiles.webp" alt="La terrasse du Bistrot des Nuances sous les voiles blanches"
-                 loading="lazy" decoding="async" width="1200" height="1500" />
-          </div>
-        </figure>
+        <div className="About__collage">
+          <figure className="About__photo About__photo--1">
+            <div className="About__tirage" data-reveal="media">
+              <Img p="lounge-l" alt="Le lounge du Bistrot des Nuances, canapés à l’ombre des voiles"
+                   sizes="(min-width: 900px) 340px, 92vw" data-parallax="6" />
+            </div>
+          </figure>
+          <figure className="About__photo About__photo--2" aria-hidden="true" data-profondeur="1">
+            <div className="About__tirage" data-reveal="media">
+              <Img p="jour-p" sizes="(min-width: 900px) 220px, 50vw" data-parallax="5" />
+            </div>
+          </figure>
+          <figure className="About__photo About__photo--3" aria-hidden="true" data-profondeur="0.55">
+            <div className="About__tirage" data-reveal="media">
+              <Img p="devanture-l" sizes="(min-width: 900px) 290px, 88vw" />
+            </div>
+          </figure>
+        </div>
       </div>
     </section>
   )

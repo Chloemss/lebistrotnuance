@@ -7,7 +7,7 @@
     <meta name="description" content="Le Bistrot des Nuances à Villeneuve-Loubet : cuisine maison, cocktails signatures et ambiance chaleureuse." />
     <link rel="canonical" href="https://lebistrotdesnuances.com/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#31511B" />
+    <meta name="theme-color" content="#2A1711" />
     <link rel="icon" type="image/png" href="/logo-bn.png" />
     <link rel="apple-touch-icon" href="/logo-bn.png" />
 
@@ -22,24 +22,30 @@
     <meta property="og:site_name" content="Le Bistrot des Nuances" />
     <meta property="og:title" content="Le Bistrot des Nuances — Villeneuve-Loubet" />
     <meta property="og:description" content="Restaurant · Bar · Lounge. Cuisine maison, cocktails et ambiance chaleureuse au cœur de Villeneuve-Loubet." />
-    <meta property="og:image" content="https://lebistrotdesnuances.com/img/terrasse-soir.jpg" />
-    <meta property="og:image:width" content="1350" />
-    <meta property="og:image:height" content="1800" />
+    <meta property="og:image" content="https://lebistrotdesnuances.com/img/p/og-terrasse.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="La terrasse du Bistrot des Nuances le soir, sous les guirlandes" />
     <meta property="og:url" content="https://lebistrotdesnuances.com/" />
     <meta property="og:locale" content="fr_FR" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Le Bistrot des Nuances — Villeneuve-Loubet" />
     <meta name="twitter:description" content="Restaurant · Bar · Lounge à Villeneuve-Loubet." />
-    <meta name="twitter:image" content="https://lebistrotdesnuances.com/img/terrasse-soir.jpg" />
+    <meta name="twitter:image" content="https://lebistrotdesnuances.com/img/p/og-terrasse.jpg" />
 
     <!-- Polices — préconnexion + préchargement du CSS de fonte -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Inter:wght@400..700&display=swap" rel="stylesheet" />
+    <!-- Instrument Serif (titres, italique pour le mot accent) · Instrument Sans (texte) -->
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
 
-    <!-- Préchargement de l'image LCP (fond du hero) -->
-    <link rel="preload" as="image" type="image/webp" href="/img/cocktails-hero.webp" fetchpriority="high" />
-    
+    <!-- Préchargement de l'image LCP : la première photo du diaporama, au bon cadrage -->
+    <link rel="preload" as="image" type="image/webp" media="(orientation: landscape)" fetchpriority="high"
+          imagesrcset="/img/p/terrasse-l-480.webp 480w, /img/p/terrasse-l-800.webp 800w, /img/p/terrasse-l-1200.webp 1200w, /img/p/terrasse-l-1600.webp 1600w, /img/p/terrasse-l-1980.webp 1980w"
+          imagesizes="100vw" />
+    <link rel="preload" as="image" type="image/webp" media="(orientation: portrait)" fetchpriority="high"
+          imagesrcset="/img/p/terrasse-p-480.webp 480w, /img/p/terrasse-p-800.webp 800w, /img/p/terrasse-p-1188.webp 1188w"
+          imagesizes="100vw" />
 
     <!-- Données structurées — Restaurant (Google Rich Results) -->
     <script type="application/ld+json">
@@ -49,7 +55,7 @@
       "name": "Le Bistrot des Nuances",
       "description": "Restaurant, bar et lounge à Villeneuve-Loubet : cuisine maison, cocktails signatures et ambiance chaleureuse.",
       "url": "https://lebistrotdesnuances.com/",
-      "image": "https://lebistrotdesnuances.com/img/terrasse-soir.jpg",
+      "image": "https://lebistrotdesnuances.com/img/p/og-terrasse.jpg",
       "logo": "https://lebistrotdesnuances.com/logo-bn.png",
       "servesCuisine": ["Française", "Bistrot", "Cocktails"],
       "priceRange": "€€",
@@ -84,7 +90,6 @@
     </script>
   </head>
   <body>
-    <a href="#contenu" class="skip-link">Aller au contenu</a>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -41,6 +41,7 @@ export default function Avis() {
 
     const setX = gsap.quickSetter(el, 'x', 'px')
     const focus = cartes.map(() => false)
+    const echelle = cartes.map(() => -1)   // dernière valeur écrite : on n'écrit que ce qui change
     const allure = { v: 1 }   // 1 = croisière, 0 = arrêt (survol, pause)
     let x = 0
 
@@ -51,8 +52,8 @@ export default function Avis() {
       const mid = vw / 2
       for (let i = 0; i < centres.length; i++) {
         const k = 1 - Math.min(1, Math.abs(gauche + x + centres[i] - mid) / (vw * 0.5))
-        const s = cartes[i].style
-        s.setProperty('scale', (0.86 + k * 0.14).toFixed(4))
+        const e = Math.round((0.86 + k * 0.14) * 2000) / 2000
+        if (e !== echelle[i]) { echelle[i] = e; cartes[i].style.setProperty('scale', String(e)) }
         const f = k > 0.8
         if (f !== focus[i]) { focus[i] = f; cartes[i].classList.toggle('is-focus', f) }
       }
